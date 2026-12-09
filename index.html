@@ -666,7 +666,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
 (() => {
 'use strict';
 // ===== 00 config: every tunable number of the game lives here =====
-const VERSION = '1.26.0';
+const VERSION = '1.26.1';
 const SKY_PAD = 1.12;
 // The principal sight of each game's sky (FS_HERO draws them in this order). Distances as NASA gives them.
 // rot: how far the object may be turned from game to game (radians); the pillars and the horse keep upright.
@@ -9111,6 +9111,11 @@ class UI {
   wireRank() {
     const B = this.e.panelBody, g = this.g;
     if (!RANK.on) return;
+    // what the server answered, kept short, so a player can pass it on
+    const why = (e) => {
+      const m = String((e && e.message) || '').trim(), code = (m.match(/[A-Z][A-Z0-9_]{5,}/) || [m.slice(0, 48)])[0];
+      return code || e.status ? '（' + (e.status ? e.status + ' ' : '') + code + '）' : '';
+    };
     const list = B.querySelector('#rkList'), when = B.querySelector('#rkWhen'), seq = ++this.rkSeqP;
     const live = () => seq === this.rkSeqP && this.panelName === 'rank';
     const say = (el, text, err) => { if (el) { el.textContent = text; el.classList.toggle('err', !!err); } };
@@ -9160,7 +9165,7 @@ class UI {
       try { await RANK.join(n); reopen(n + ' さん、参加しました'); }
       catch (e) {
         if (e.kind === 'net' && RANK.joined()) reopen('参加しました。通信できるときにスコアを送ります');
-        else if (jf.isConnected) { btn.disabled = false; say(msg, e.kind === 'net' ? '通信できませんでした。電波のよいところで、もう一度お試しください' : 'いまは参加できませんでした。時間をおいて、もう一度お試しください', true); }
+        else if (jf.isConnected) { btn.disabled = false; say(msg, e.kind === 'net' ? '通信できませんでした。電波のよいところで、もう一度お試しください' : 'いまは参加できませんでした。時間をおいて、もう一度お試しください' + why(e), true); }
       }
     });
     // a new nickname, and leaving
@@ -9180,7 +9185,7 @@ class UI {
       }
       clearTimeout(this.rkLeaveT); b.disabled = true; say(ym, '消しています…');
       try { await RANK.leave(); reopen('ランキングから抜けました'); }
-      catch (e) { if (b.isConnected) { b.disabled = false; b.classList.remove('warn'); b.querySelector('span').innerHTML = leaveLabel(false); say(ym, '通信できないため、いまは抜けられません。あとでもう一度お試しください', true); } }
+      catch (e) { if (b.isConnected) { b.disabled = false; b.classList.remove('warn'); b.querySelector('span').innerHTML = leaveLabel(false); say(ym, e.kind === 'net' ? '通信できないため、いまは抜けられません。あとでもう一度お試しください' : 'いまは抜けられませんでした' + why(e), true); } }
     }));
     if (rf) rf.addEventListener('submit', async (ev) => {
       ev.preventDefault();
@@ -9194,7 +9199,7 @@ class UI {
       let note = '';
       try { await RANK.rename(n); }
       catch (e) {
-        if (e.kind !== 'net') { if (rf.isConnected) { btn.disabled = false; say(ym, 'いまは変えられませんでした。時間をおいて、もう一度お試しください', true); } return; }
+        if (e.kind !== 'net') { if (rf.isConnected) { btn.disabled = false; say(ym, 'いまは変えられませんでした。時間をおいて、もう一度お試しください' + why(e), true); } return; }
         note = '通信できないため、次にスコアを送るときにランキングの名前も変わります';
       }
       if (!rf.isConnected) return;
