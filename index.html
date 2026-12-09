@@ -238,10 +238,10 @@ button.rowi:active{transform:none;filter:none;background:rgba(255,255,255,.03)}
 .evo li{display:grid;grid-template-columns:20px 26px minmax(0,1fr) auto;align-items:center;gap:var(--s3);min-height:44px;border-bottom:1px solid var(--line3);font-size:14px}
 .evo li:last-child{border-bottom:0}
 .evo .n{font-size:11px;color:var(--ink2);text-align:right}
-.evo .sp{position:relative;width:20px;height:20px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--c2) 0,var(--c1) 55%,rgba(0,0,0,.85) 100%);box-shadow:inset -2px -3px 5px rgba(0,0,0,.45)}
-.evo .sp.ring::after{content:"";position:absolute;left:-7px;right:-7px;top:7px;height:6px;border-radius:50%;border:1px solid var(--c2);transform:rotate(-14deg);opacity:.85}
-.evo .sp.star{box-shadow:0 0 8px var(--c2)}
-.evo .sp.bh{background:#000;box-shadow:0 0 0 1px var(--gold),0 0 8px rgba(200,171,120,.5)}
+:is(.evo,.rkList) .sp{position:relative;width:20px;height:20px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--c2) 0,var(--c1) 55%,rgba(0,0,0,.85) 100%);box-shadow:inset -2px -3px 5px rgba(0,0,0,.45)}
+:is(.evo,.rkList) .sp.ring::after{content:"";position:absolute;left:-7px;right:-7px;top:7px;height:6px;border-radius:50%;border:1px solid var(--c2);transform:rotate(-14deg);opacity:.85}
+:is(.evo,.rkList) .sp.star{box-shadow:0 0 8px var(--c2)}
+:is(.evo,.rkList) .sp.bh{background:#000;box-shadow:0 0 0 1px var(--gold),0 0 8px rgba(200,171,120,.5)}
 .evo li.no .sp{background:none;box-shadow:none;border:1px solid rgba(255,255,255,.18);width:11px;height:11px}
 .evo li.no .sp::after{display:none}
 .evo li.no .nm{color:var(--ink2)}
@@ -278,6 +278,58 @@ button.rowi:active{transform:none;filter:none;background:rgba(255,255,255,.03)}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .msg{min-height:1.4em;margin:var(--s2) 0;font-size:12px;color:var(--gold2)}
 .devRow{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+/* ranking: the title's way in, the result card's line, the boards */
+.rkBtn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 var(--s3);max-width:100%;min-height:44px;padding:0 var(--s3);font-size:13px;letter-spacing:.12em;color:var(--ink2);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.rkBtn:hover{color:var(--ink)}
+.rkBtn .t{display:inline-flex;align-items:center;gap:7px}
+.rkBtn .ic{width:17px;height:17px}
+.rkBtn .p{display:inline-flex;align-items:baseline;gap:var(--s2);min-width:0;font-size:12px;letter-spacing:.04em}
+.rkBtn .p:empty{display:none}
+.rkBtn .p .k{color:var(--gold)}
+.rkBtn .p b{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;color:var(--ink)}
+.rkLine{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:50px;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);text-align:left;font-size:13px;line-height:1.4;color:var(--ink2)}
+.rkLine[hidden]{display:none}
+button.rkLine:active{transform:none;filter:none}
+.rkLine>.ic{width:18px;height:18px}
+.rkLine .t{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s5)}
+.rkLine .t>small{display:block;width:100%;font-size:11px;color:var(--ink2)}
+.rkLine.join .t{display:block;font-size:14px;color:var(--ink)}
+.rkLine .c{display:inline-flex;align-items:baseline;gap:var(--s2);white-space:nowrap}
+.rkLine .c b{font-size:20px;font-weight:300;line-height:1;color:var(--ink)}
+.rkLine .c b small{margin-left:2px;font-size:12px;color:var(--ink2)}
+.rkLine .c i{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--gold)}
+.rkLine .chev{width:16px;height:16px;margin-left:auto;color:var(--ink3)}
+.rkHead{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2)}
+.rkWhen{font-size:12px;letter-spacing:.04em;color:var(--ink2);text-align:right}
+.rkList{list-style:none;margin:var(--s3) 0 0;padding:0}
+.rkList li{display:grid;grid-template-columns:24px 20px minmax(0,1fr) auto;align-items:center;gap:var(--s3);min-height:54px;padding:0 var(--s2) 0 0;border-bottom:1px solid var(--line3)}
+.rkList li:last-child{border-bottom:0}
+.rkList .n{font-size:13px;color:var(--ink2);text-align:right}
+.rkList li.first .n{color:var(--gold)}
+.rkList .who{display:flex;flex-direction:column;gap:2px}
+.rkList .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:500}
+.rkList .who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--ink2)}
+.rkList .who i{margin-right:var(--s2);font-style:normal;color:var(--gold)}
+.rkList .sc{font-size:17px;font-weight:300}
+.rkList li.me{border-radius:var(--r1);background:rgba(200,171,120,.075)}
+.rkList li.gap{display:block;min-height:0;padding:0;border-bottom:0;text-align:center;line-height:1.5;color:var(--ink3)}
+.rkList li.rkEmpty,.rkList li.rkLoad{display:block;min-height:0;padding:var(--s4) 0 var(--s2);border-bottom:0;font-size:14px;line-height:1.7;color:var(--ink2)}
+.rkList li.rkEmpty .textBtn{display:flex;margin-top:var(--s1);padding:0;color:var(--ink)}
+.rkList .sp{width:18px;height:18px}
+.rkForm{display:flex;gap:var(--s2);margin-top:var(--s3)}
+.rkForm[hidden]{display:none}
+.rkForm .btn{flex:none;min-width:96px}
+.rkIn{flex:1;display:block;width:100%;height:48px;margin:0;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r2);background:rgba(255,255,255,.035);color:var(--ink);font:400 16px/1.2 var(--font);letter-spacing:0;outline:0;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
+.rkIn:focus{border-color:rgba(255,255,255,.34)}
+.rkIn::placeholder{color:var(--ink3)}
+.rkPre{color:var(--gold2)}
+.rkFlash{margin:var(--s1) 0 var(--s3);color:var(--gold2)}
+.rkNote{margin-top:var(--s5);font-size:12px}
+.rkSite{font-size:12px;letter-spacing:.04em;text-align:center}
+a.btn{text-decoration:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.rkYou .warn{color:var(--danger)}
+.rkYou .warn small{color:var(--danger);opacity:.8}
+.rkYou button.rowi:disabled{opacity:.5}
 /* result: the finished galaxy stays in view above */
 #over{align-items:flex-end;padding-bottom:calc(var(--sb) + var(--s3))}
 #over .card{-webkit-backdrop-filter:none;backdrop-filter:none;padding:var(--s5);
@@ -411,7 +463,7 @@ body.enter .dockRow{animation:riseIn .8s var(--e-soft) 1s backwards}
 /* the result reads in order: the score, the record, the furthest world, the figures, then what to do next */
 #over.on .card>*{animation:riseIn .6s var(--e-soft) backwards}
 #over.on .card>:nth-child(1){animation-delay:.06s}#over.on .card>:nth-child(2){animation-delay:.1s}#over.on .card>:nth-child(3){animation-delay:.2s}
-#over.on .card>:nth-child(4){animation-delay:.32s}#over.on .card>:nth-child(5){animation-delay:.44s}#over.on .card>:nth-child(6){animation-delay:.58s}
+#over.on .card>:nth-child(4){animation-delay:.32s}#over.on .card>:nth-child(5){animation-delay:.44s}#over.on .card>:nth-child(6){animation-delay:.58s}#over.on .card>:nth-child(7){animation-delay:.7s}
 @keyframes fade{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 @media (min-width:700px){
   #nextSlot{width:58px;height:58px}
@@ -502,6 +554,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.6h3.1l1.5-2.4h6.8l1.5 2.4H20v9.8H4z"/><circle cx="12" cy="13.3" r="3.2"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4.5M8.2 8.2 12 4.4l3.8 3.8"/><path d="M6.5 11v8.5h11V11"/></symbol>
+<symbol id="i-rank" viewBox="0 0 24 24"><path d="M3.5 20h17M5.2 20v-6.2h4.4V20M9.6 20V9.6h4.8V20M14.4 20v-4.6h4.4V20M12 4.2l.8 1.6 1.7.25-1.25 1.2.3 1.7-1.55-.8-1.55.8.3-1.7-1.25-1.2 1.7-.25z"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.7"/><path d="M11.7 12h8.6M17.4 12v3M14.8 12v2.2"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5v10M8.2 10.8 12 14.6l3.8-3.8"/><path d="M5.5 19.5h13"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.3-5.8 9-5.8 9 5.8 9 5.8-3.3 5.8-9 5.8S3 12 3 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
@@ -524,6 +577,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
     </div>
     <div class="tBottom">
       <p class="meta num" id="titleBest"></p>
+      <button id="rankBtn" class="rkBtn" data-open="rank"><span class="t"><svg class="ic" aria-hidden="true"><use href="#i-rank"/></svg>ランキング</span><span class="p"></span></button>
       <nav class="tNav" aria-label="メニュー"><button data-open="howto">遊び方</button><button data-open="gallery">天体図鑑</button><button data-open="menu">設定</button><button data-open="credits">クレジット</button></nav>
       <p class="fine">天体の模様はブラウザ内で生成した代替テクスチャーです。実データの画像は「設定」から読み込めます。</p>
     </div>
@@ -560,6 +614,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
       <p id="overBest" class="num"></p>
       <div class="resBody"><div id="overSlot"></div><div><span class="lab">HIGHEST CELESTIAL BODY</span><b id="overTop"></b></div></div>
       <dl id="overStats"></dl>
+      <button id="overRank" class="rkLine" hidden></button>
       <div class="resActs">
         <button id="againBtn" class="btn primary">RETRY</button>
         <button id="observeBtn" class="btn">OBSERVE GALAXY</button>
@@ -611,7 +666,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
 (() => {
 'use strict';
 // ===== 00 config: every tunable number of the game lives here =====
-const VERSION = '1.25.0';
+const VERSION = '1.26.0';
 const SKY_PAD = 1.12;
 // The principal sight of each game's sky (FS_HERO draws them in this order). Distances as NASA gives them.
 // rot: how far the object may be turned from game to game (radians); the pillars and the horse keep upright.
@@ -6417,6 +6472,9 @@ class Game {
     lsSet('pg_best', this.best);
     const st = { score: this.score, best: this.best, newBest: this.bestBeaten, top: this.stats.top, merges: this.stats.merges,
       chain: this.stats.chain, drops: this.stats.drops, time: this.time - this.stats.t0, rares: this.stats.rares | 0 };
+    // the ranking (players who joined): sent now, shown on the result card when it arrives
+    st.rank = this.dev ? null : RANK.gameOver({ score: Math.round(this.score), top: clamp(this.stats.top | 0, 1, MAX_LV), bh: this.stats.bh | 0, drops: this.stats.drops | 0, at: Date.now() });
+    if (st.rank) st.rank.catch(() => {});
     this.overAt = this.rt;
     setTimeout(() => { if (this.mode === 'over') { this.tsT = 1; this.ui.showOver(st); this.overCamTo = 1; if (this.prepSky) this.prepSky(2000); } }, 1350);
   }
@@ -7497,7 +7555,7 @@ class Game {
     this.rec.time = Math.round(this.rec.time * 10) / 10;
     return { app: 'ENDPOINT', v: 1, ver: VERSION, at: Date.now(), best: this.best, maxLv: this.maxLv, rec: Object.assign({}, this.rec),
       ach: Object.assign({}, this.ach), tips: Object.assign({}, this.tips), played: lsGet('pg_played', 0) || this.rec.games > 0 ? 1 : 0,
-      settings: st, save: save && save.mode === 'play' && Array.isArray(save.bodies) ? save : null };
+      settings: st, save: save && save.mode === 'play' && Array.isArray(save.bodies) ? save : null, rank: RANK.identity() };
   }
   // Merges a decoded code into this browser: the higher of each record is kept, achievements and tips are joined,
   // settings are taken from the code, and its game in progress (if it has one) replaces the one here.
@@ -7531,6 +7589,7 @@ class Game {
     const sv = d.save;
     const save = sv && sv.v === 2 && sv.mode === 'play' && Array.isArray(sv.bodies) && sv.bodies.length <= 400 ? sv : null;
     if (save) { lsSet('pg_save', save); this.saveData = save; this.saveT = 0; }
+    if (d.rank) RANK.adopt(d.rank);   // the same player on the boards
     return { save: !!save };
   }
   continueSaved() {
@@ -7919,9 +7978,321 @@ class Cinema {
   }
 }
 
+// ===== 12b ranking =====
+// Friends compare scores. A player who picks a nickname joins; from then on every finished game is offered to two
+// boards, this week's (weeks start on Monday, Japan time) and all time, and stays on each if it beats the player's
+// entry there. The boards live in Cloud Firestore (Firebase project endpoint-ranking), reached over plain HTTPS: one
+// document per player and board, boards/{board}/scores/{uid}, the uid being an anonymous Firebase account kept in
+// this browser. The project's security rules (test/firestore.rules) let anyone read the boards, let each player
+// write only their own entry, never lower it, and refuse scores that no game reaches.
+// Only the site build talks to the network: the claude.ai artifact's frame blocks requests to other hosts.
+const RANK_CFG = { key: 'AIzaSyCb3JmmJKp2HABWoTM-mqr22wgcbpHdXjU', project: 'endpoint-ranking', site: 'https://9dph4ymcdr-eng.github.io/endpoint/' };
+const ON_SITE = true;   // site_build.py switches this on in the GitHub Pages copy
+const RANK = (() => {
+  const T = TEST.rank || null;
+  const on = !!T || (ON_SITE && typeof fetch === 'function');
+  const host = (h) => (T && T.base) || 'https://' + h;
+  const KEY = '?key=' + RANK_CFG.key;
+  const ACC = host('identitytoolkit.googleapis.com') + '/v1/accounts:';
+  const TOK = host('securetoken.googleapis.com') + '/v1/token' + KEY;
+  const DOCS = 'projects/' + RANK_CFG.project + '/databases/(default)/documents';
+  const FS = host('firestore.googleapis.com') + '/v1/' + DOCS;
+  const LIST_N = 50, NAME_MAX = 10;
+  const clock = () => Date.now();
+
+  // ---------- nicknames: up to ten letters as a person counts them (an emoji is one), no control or direction marks ----------
+  const letters = (s) => {
+    try { if (typeof Intl === 'object' && Intl.Segmenter) return Array.from(new Intl.Segmenter('ja', { granularity: 'grapheme' }).segment(s), (x) => x.segment); } catch (e) { /* older browser */ }
+    return Array.from(s);
+  };
+  const tidy = (s) => String(s == null ? '' : s).normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f​‌‎‏‪-‮⁦-⁩﻿]/g, '').replace(/\s+/g, ' ').trim();
+  const count = (s) => letters(tidy(s)).length;
+  const cleanName = (s) => {
+    const l = letters(tidy(s)).slice(0, NAME_MAX);
+    while (l.length && l.join('').length > 20) l.pop();   // the rules allow twenty characters
+    return l.join('').trim();
+  };
+
+  // ---------- a finished game, as the boards keep it ----------
+  const okGame = (g) => !!g && typeof g === 'object' && [g.score, g.top, g.bh, g.drops, g.at].every(Number.isFinite) &&
+    g.score > 0 && g.score <= 5e6 && g.drops >= 1 && g.drops <= 1e5 && g.score <= g.drops * 3000 + 6e5 &&
+    g.top >= 1 && g.top <= MAX_LV && g.bh >= 0 && g.bh <= 200;
+
+  // ---------- weeks: Monday 00:00 to Sunday 24:00, Japan time ----------
+  const JST = 9 * 3600e3, DAY = 864e5;
+  const monday = (ms) => { const d = new Date(ms + JST); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - ((d.getUTCDay() + 6) % 7) * DAY; };
+  const weekOf = (ms) => { const d = new Date(monday(ms)); return 'w' + d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); };
+  const weekLabel = (ms) => {
+    const a = new Date(monday(ms)), b = new Date(monday(ms) + 6 * DAY);
+    return (a.getUTCMonth() + 1) + '月' + a.getUTCDate() + '日〜' + (b.getUTCMonth() !== a.getUTCMonth() ? (b.getUTCMonth() + 1) + '月' : '') + b.getUTCDate() + '日';
+  };
+
+  // ---------- what this browser keeps ----------
+  const blank = () => ({ name: '', uid: '', rt: '', pend: [], pre: [], wks: [], mine: {} });
+  const load = () => {
+    const s = lsGet('pg_rank', null), b = blank();
+    if (!s || typeof s !== 'object') return b;
+    if (typeof s.name === 'string') b.name = cleanName(s.name);
+    if (typeof s.uid === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(s.uid) && typeof s.rt === 'string' && s.rt.length < 4096) { b.uid = s.uid; b.rt = s.rt; }
+    if (Array.isArray(s.pend)) b.pend = s.pend.filter(okGame).slice(-8);
+    if (Array.isArray(s.pre)) b.pre = s.pre.filter(okGame).slice(0, 2);
+    if (Array.isArray(s.wks)) b.wks = s.wks.filter((w) => /^w\d{8}$/.test(w)).slice(-80);
+    if (s.mine && typeof s.mine === 'object') {
+      for (const k of Object.keys(s.mine)) {
+        const m = s.mine[k];
+        if (/^(all|w\d{8})$/.test(k) && m && Number.isFinite(m.best)) b.mine[k] = { best: m.best, top: m.top | 0 || 1, bh: m.bh | 0 };
+      }
+    }
+    return b;
+  };
+  let st = load();
+  const save = () => lsSet('pg_rank', st);
+
+  // ---------- HTTPS ----------
+  const fail = (kind, msg, status) => Object.assign(new Error(msg || kind), { kind, status: status | 0 });
+  async function req(url, body, tok) {
+    const h = {}, o = { method: body === undefined ? 'GET' : 'POST', headers: h };
+    if (body !== undefined) {
+      if (typeof body === 'string') { h['Content-Type'] = 'application/x-www-form-urlencoded'; o.body = body; }
+      else { h['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+    }
+    if (tok) h.Authorization = 'Bearer ' + tok;
+    let timer = 0;
+    try { const ctl = new AbortController(); o.signal = ctl.signal; timer = setTimeout(() => ctl.abort(), 15000); } catch (e) { /* no AbortController */ }
+    let r, j = null;
+    try {
+      r = await fetch(url, o);
+      try { j = await r.json(); } catch (e) { j = null; }
+    } catch (e) { clearTimeout(timer); throw fail('net', (e && e.message) || 'network'); }
+    clearTimeout(timer);
+    const er = j && (Array.isArray(j) ? (j.find((x) => x && x.error) || {}).error : j.error);
+    if (!r.ok || er) {
+      const m = er ? String(er.status || '') + ' ' + String(er.message || '') : 'HTTP ' + r.status;
+      const kind = r.status === 403 || /PERMISSION_DENIED/.test(m) ? 'denied' : r.status === 429 || r.status >= 500 || r.status === 0 ? 'net' : 'bad';
+      throw fail(kind, m, r.status);
+    }
+    return j;
+  }
+
+  // ---------- the anonymous account ----------
+  let mem = { tok: '', exp: 0, uid: '' }, authP = null;
+  const setTok = (tok, exp, uid, rt) => {
+    if (!tok || !uid) throw fail('bad', 'no token');
+    mem = { tok, exp: clock() + (parseInt(exp, 10) || 3600) * 1000, uid };
+    if (uid !== st.uid) { st.uid = uid; st.mine = {}; st.wks = []; }
+    if (rt) st.rt = rt;
+    save();
+  };
+  function auth() {
+    if (mem.tok && mem.uid === st.uid && mem.exp > clock() + 120e3) return Promise.resolve(mem.tok);
+    if (authP) return authP;
+    authP = (async () => {
+      if (st.uid && st.rt) {
+        try {
+          const j = await req(TOK, 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(st.rt));
+          setTok(j.id_token, j.expires_in, j.user_id, j.refresh_token);
+          return mem.tok;
+        } catch (e) {
+          if (e.kind === 'net' || !/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(e.message)) throw e;
+          st.uid = ''; st.rt = ''; st.mine = {}; st.wks = []; save();   // that account is gone: a new one takes its place
+        }
+      }
+      const j = await req(ACC + 'signUp' + KEY, { returnSecureToken: true });
+      setTok(j.idToken, j.expiresIn, j.localId, j.refreshToken);
+      return mem.tok;
+    })();
+    authP.then(() => { authP = null; }, () => { authP = null; });
+    return authP;
+  }
+  // a call that needs the account: a token the server no longer takes is renewed once
+  async function signed(fn) {
+    try { return await fn(await auth()); }
+    catch (e) { if (e.status !== 401) throw e; mem = { tok: '', exp: 0, uid: '' }; return fn(await auth()); }
+  }
+
+  // ---------- documents ----------
+  const I = (n) => ({ integerValue: String(Math.round(n)) }), S = (s) => ({ stringValue: String(s) });
+  const val = (f) => (!f ? undefined : 'integerValue' in f ? Number(f.integerValue) : 'doubleValue' in f ? Number(f.doubleValue) : 'stringValue' in f ? f.stringValue :
+    'timestampValue' in f ? Date.parse(String(f.timestampValue).replace(/(\.\d{3})\d+/, '$1')) : undefined);
+  const path = (board, uid) => DOCS + '/boards/' + board + '/scores/' + uid;
+  const entry = (doc) => {
+    const f = doc.fields || {}, p = String(doc.name || '').split('/');
+    const num = (k, lo, hi) => { const v = Math.round(Number(val(f[k]))); return Number.isFinite(v) ? clamp(v, lo, hi) : lo; };
+    return { uid: p[p.length - 1], board: p[p.length - 3], name: cleanName(val(f.name)) || '—', best: num('best', 0, 5e6), top: num('top', 1, MAX_LV),
+      bh: num('bh', 0, 200), drops: num('drops', 1, 1e5), at: val(f.at) || 0 };
+  };
+  const put = (board, e) => ({
+    update: { name: path(board, st.uid), fields: { name: S(e.name), best: I(e.best), top: I(e.top), bh: I(e.bh), drops: I(e.drops), ver: S(VERSION) } },
+    updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }],
+  });
+  const cache = {};
+  let peek = null;
+  const forget = () => { for (const k of Object.keys(cache)) delete cache[k]; peek = null; };
+  async function own(boards, tok) {
+    const j = await req(FS + ':batchGet', { documents: boards.map((b) => path(b, st.uid)) }, tok);
+    const out = {};
+    for (const r of Array.isArray(j) ? j : []) if (r && r.found) { const e = entry(r.found); out[e.board] = e; }
+    return out;
+  }
+  const keepMine = (b, m) => {
+    st.mine[b] = { best: m.best, top: m.top, bh: m.bh };
+    const wk = weekOf(clock());
+    for (const k of Object.keys(st.mine)) if (k !== 'all' && k !== wk) delete st.mine[k];
+  };
+
+  // ---------- sending a game ----------
+  // The player's own entries are read first, so a second device on the same account (by transfer code) never
+  // writes below what the boards hold; a board is written only where this game is higher.
+  function send(g) {
+    return signed(async (tok) => {
+      const wk = weekOf(clock()), boards = ['all'];
+      if (weekOf(g.at) === wk) boards.push(wk);
+      const cur = await own(boards, tok), writes = [], up = {};
+      for (const b of boards) {
+        const c = cur[b];
+        if (!c || g.score > c.best) { writes.push(put(b, { name: st.name, best: g.score, top: g.top, bh: g.bh, drops: g.drops })); up[b] = true; }
+        else if (c.name !== st.name) writes.push(put(b, Object.assign({}, c, { name: st.name })));   // a new name chosen while offline
+      }
+      if (writes.length) await req(FS + ':commit', { writes }, tok);
+      for (const b of boards) { if (up[b]) keepMine(b, { best: g.score, top: g.top, bh: g.bh }); else if (cur[b]) keepMine(b, cur[b]); }
+      if (up[wk] && !st.wks.includes(wk)) st.wks.push(wk);
+      save();
+      forget();
+      return { up, wk };
+    });
+  }
+  let flushP = null;
+  function flush() {
+    if (!on || !st.name || !st.pend.length) return Promise.resolve(null);
+    if (flushP) return flushP;
+    flushP = (async () => {
+      let res = null;
+      while (st.pend.length) {
+        try { res = await send(st.pend[0]); }
+        catch (e) { if (e.kind === 'net') throw e; res = { refused: true }; }   // refused for good: drop it
+        st.pend.shift(); save();
+      }
+      return res;
+    })();
+    flushP.then(() => { flushP = null; }, () => { flushP = null; });
+    return flushP;
+  }
+  // before joining, the best game and this week's best are kept, to go up when the player joins
+  function remember(g) {
+    const all = st.pre.concat([g]).filter(okGame), wk = weekOf(clock());
+    const best = (xs) => xs.reduce((a, b) => (!a || b.score > a.score ? b : a), null);
+    const a = best(all), w = best(all.filter((x) => weekOf(x.at) === wk));
+    st.pre = [a].concat(w && w !== a ? [w] : []).filter(Boolean);
+    save();
+  }
+  async function rankOf(board, best) {
+    const j = await req(FS + '/boards/' + board + ':runAggregationQuery', { structuredAggregationQuery: {
+      structuredQuery: { from: [{ collectionId: 'scores' }], where: { fieldFilter: { field: { fieldPath: 'best' }, op: 'GREATER_THAN', value: I(best) } } },
+      aggregations: [{ alias: 'n', count: {} }] } });
+    const r = (Array.isArray(j) ? j : []).find((x) => x && x.result);
+    const n = r && r.result.aggregateFields ? val(r.result.aggregateFields.n) : NaN;
+    if (!Number.isFinite(n)) throw fail('bad', 'no count');
+    return n + 1;
+  }
+  async function ranks() {
+    const wk = weekOf(clock()), out = {};
+    await Promise.all([['all', 'all'], [wk, 'wk']].map(async ([b, k]) => { const m = st.mine[b]; if (m) out[k] = await rankOf(b, m.best); }));
+    return out;
+  }
+  const withRanks = (res) => ranks().catch(() => ({})).then((r) => Object.assign({ ranks: r }, res));
+
+  // ---------- reading the boards ----------
+  const query = (board, n) => req(FS + '/boards/' + board + ':runQuery', { structuredQuery: { from: [{ collectionId: 'scores' }],
+    orderBy: [{ field: { fieldPath: 'best' }, direction: 'DESCENDING' }], limit: n } });
+  const rowsOf = (j) => (Array.isArray(j) ? j : []).filter((x) => x && x.document).map((x) => entry(x.document)).sort((a, b) => b.best - a.best || a.at - b.at);
+  // a board's first fifty; a copy younger than maxAge (one minute unless asked) is used again
+  async function list(board, maxAge) {
+    const c = cache[board], age = maxAge == null ? 60e3 : maxAge;
+    if (c && clock() - c.t < age) return c.rows;
+    const rows = rowsOf(await query(board, LIST_N));
+    cache[board] = { t: clock(), rows };
+    return rows;
+  }
+  // this week's first place, for the title screen (one document read, kept three minutes)
+  async function leader() {
+    const wk = weekOf(clock()), c = cache[wk];
+    if (c && clock() - c.t < 60e3) return c.rows[0] || null;
+    if (peek && peek.wk === wk && clock() - peek.t < 180e3) return peek.row;
+    const row = rowsOf(await query(wk, 1))[0] || null;
+    peek = { wk, t: clock(), row };
+    return row;
+  }
+
+  // ---------- the player's choices ----------
+  function gameOver(g) {
+    if (!on || !okGame(g)) return null;
+    if (!st.name) { remember(g); return null; }
+    st.pend = st.pend.concat([g]).slice(-8); save();
+    return flush().then(withRanks);
+  }
+  async function join(name) {
+    const n = cleanName(name);
+    if (!n) throw fail('name');
+    const before = { name: st.name, pend: st.pend.slice(), pre: st.pre.slice() };
+    st.name = n; st.pend = st.pend.concat(st.pre).slice(-8); st.pre = []; save();
+    try { await auth(); }
+    catch (e) { if (e.kind !== 'net') { Object.assign(st, before); save(); } throw e; }
+    return flush().then(withRanks);
+  }
+  async function rename(name) {
+    const n = cleanName(name);
+    if (!n) throw fail('name');
+    if (n === st.name) return;
+    const old = st.name;
+    st.name = n; save();
+    try {
+      await signed(async (tok) => {
+        const boards = ['all', weekOf(clock())], cur = await own(boards, tok);
+        const writes = boards.filter((b) => cur[b] && cur[b].name !== n).map((b) => put(b, Object.assign({}, cur[b], { name: n })));
+        if (writes.length) await req(FS + ':commit', { writes }, tok);
+      });
+      forget();
+    } catch (e) { if (e.kind !== 'net') { st.name = old; save(); } throw e; }
+  }
+  async function leave() {
+    if (st.uid && st.rt) {
+      await signed(async (tok) => {
+        const boards = Array.from(new Set(['all', weekOf(clock())].concat(st.wks)));
+        await req(FS + ':commit', { writes: boards.map((b) => ({ delete: path(b, st.uid) })) }, tok);
+        await req(ACC + 'delete' + KEY, { idToken: tok }).catch(() => {});   // the entries are gone; an idle account does no harm
+      });
+    }
+    st = blank(); mem = { tok: '', exp: 0, uid: '' }; save(); forget();
+  }
+  // the transfer code carries the account, so a second browser (the home-screen app, a new phone) is the same player
+  const identity = () => (st.uid && st.rt ? { name: st.name, uid: st.uid, rt: st.rt } : null);
+  function adopt(d) {
+    if (!d || typeof d !== 'object' || typeof d.uid !== 'string' || typeof d.rt !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(d.uid) || d.rt.length > 4096) return false;
+    if (d.uid === st.uid) { if (!st.name && d.name) st.name = cleanName(d.name); save(); return true; }
+    st = Object.assign(blank(), { name: cleanName(d.name || ''), uid: d.uid, rt: d.rt, pend: st.pend, pre: st.pre });
+    mem = { tok: '', exp: 0, uid: '' };
+    save(); forget();
+    return true;
+  }
+
+  if (on) {
+    window.addEventListener('online', () => { flush().catch(() => {}); });
+    if (st.name && st.pend.length) setTimeout(() => { flush().catch(() => {}); }, 5000);
+  }
+  return { on, site: RANK_CFG.site, NAME_MAX, count, cleanName, weekOf, weekLabel, now: clock, gameOver, join, rename, leave, list, leader, ranks, rankOf, flush,
+    identity, adopt, joined: () => !!st.name, name: () => st.name, uid: () => st.uid, mine: (b) => st.mine[b] || null, pending: () => st.pend.length,
+    preBest: () => st.pre.reduce((m, x) => Math.max(m, x.score), 0) };
+})();
+
 // ===== 13 UI (DOM) =====
 const JP = (t) => '<span class="kb">' + String(t).split('|').map(esc).join('<wbr>') + '</span>';
 const ICON = (id, cls) => '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+// a small painted sphere in a body's two colours (the evolution route, the ranking)
+const SPH = (lv) => {
+  const L = LEVELS[lv], c = (v) => 'rgb(' + v.map((x) => Math.round(x * 255)).join(',') + ')';
+  const cls = lv === MAX_LV ? ' bh' : L.kind === 'star' ? ' star' : (lv === 8 || lv === 9) ? ' ring' : '';
+  return '<i class="sp' + cls + '" style="--c1:' + c(L.pal[0]) + ';--c2:' + c(L.pal[1]) + '" aria-hidden="true"></i>';
+};
 const COMBO_TIERS = [[7, 'stellar', 'STELLAR RESONANCE'], [5, 'cosmic', 'COSMIC CHAIN'], [2, 'chain', 'CHAIN']];
 class UI {
   constructor() {
@@ -7929,7 +8300,7 @@ class UI {
       'nextName', 'nextNameBox', 'nextStage', 'score', 'scoreBox', 'best', 'bestBox', 'bestLab', 'menuBtn', 'combo', 'comboName', 'comboN', 'comboM', 'hint',
       'popups', 'toast', 'bigText', 'over', 'overScore', 'overBest', 'overSlot', 'overTop', 'overStats', 'againBtn', 'toTitleBtn', 'observeBtn',
       'observe', 'obsBack', 'obsHint', 'obsLabel', 'obsLead', 'cine', 'cineSkip', 'cineTitle', 'panel', 'panelTitle', 'panelBody', 'gallery', 'galIdx', 'galName', 'galEn', 'galDesc', 'galFacts', 'galTex', 'galPlay',
-      'fatal', 'fatalMsg', 'fps', 'probe', 'finger', 'photo', 'photoImg', 'photoHint', 'photoSave', 'photoShare', 'photoBtn', 'heroCap', 'heroLead'];
+      'fatal', 'fatalMsg', 'fps', 'probe', 'finger', 'photo', 'photoImg', 'photoHint', 'photoSave', 'photoShare', 'photoBtn', 'heroCap', 'heroLead', 'rankBtn', 'overRank'];
     this.e = {}; for (const id of ids) this.e[id] = document.getElementById(id);
     this.popups = new Popups(this.e.popups);
     // evolution route: one cell per level, the black hole last
@@ -7945,6 +8316,7 @@ class UI {
     this.e.nextSlot.innerHTML = '<svg class="dial" viewBox="0 0 56 56" aria-hidden="true">' + ticks + '</svg>';
     this.slots = {}; this._s = -1; this.panelName = null; this.panelBack = null; this.devTaps = 0; this.tq = []; this.tBusy = false;
     this.nextLv = 0; this.routeKey = '';
+    this.rkTab = 'wk'; this.rkSeqO = 0; this.rkSeqP = 0; this.rkOver = null;
     const touch = isTouch();
     this.startLabel = touch ? 'タップしてはじめる' : 'クリックしてはじめる';
     this.e.startBtn.innerHTML = '<span class="l"><span class="l1">' + this.startLabel + '</span></span>';
@@ -7969,6 +8341,7 @@ class UI {
     e.observeBtn.addEventListener('click', () => { this.g.snd.click(); this.observe(true); });
     e.obsBack.addEventListener('click', (ev) => { ev.stopPropagation(); this.g.snd.click(); this.observe(false); });
     e.photoBtn.addEventListener('click', () => { this.g.snd.click(); this.showPhoto(); });
+    e.overRank.addEventListener('click', () => { this.g.snd.click(); this.open('rank'); });
     e.cineSkip.addEventListener('click', (ev) => { ev.stopPropagation(); this.g.cine.skip(); });
     this.lbBars = Array.from(e.cine.querySelectorAll('.lb'));
     e.photo.querySelector('.close').addEventListener('click', () => e.photo.classList.remove('on'));
@@ -8011,6 +8384,7 @@ class UI {
       } else this.e.startBtn.innerHTML = '<span class="l"><span class="l1">' + this.startLabel + '</span></span>';
       this.e.newBtn.hidden = !sv;
       this.resetNew();
+      this.titleRank();
     }
     requestAnimationFrame(() => this.computeSlots());
   }
@@ -8199,6 +8573,7 @@ class UI {
     const m = Math.floor(st.time / 60), s = Math.floor(st.time % 60);
     e.overStats.innerHTML = '<div class="mc"><dt class="lab">MAX CHAIN</dt><dd class="num">' + st.chain + '</dd></div>' +
       '<dd class="more num">合体 ' + fmt(st.merges) + '回　投入 ' + fmt(st.drops) + '個<br>' + m + '分' + String(s).padStart(2, '0') + '秒' + (st.rares ? '　RARE ' + st.rares + '回' : '') + '</dd>';
+    this.rankLine(st);
     e.over.classList.add('on'); this.overShown = true; this.hint(false);
     document.body.classList.add('over');
     // the final figure counts up once, quietly
@@ -8383,7 +8758,7 @@ class UI {
     if (name === 'gallery') { this.openGallery(); return; }
     this.panelName = name; this.panelBack = back || null;
     if (g.mode === 'play') { g.paused = true; if (g.prepSky) g.prepSky(700); }   // "start over" from here gets a new sky
-    const titles = { menu: g.mode === 'play' ? '一時停止' : '設定', textures: '天体のテクスチャー', credits: 'クレジットと出典', howto: '遊び方', records: '記録と実績', transfer: '引き継ぎコード' };
+    const titles = { menu: g.mode === 'play' ? '一時停止' : '設定', textures: '天体のテクスチャー', credits: 'クレジットと出典', howto: '遊び方', records: '記録と実績', transfer: '引き継ぎコード', rank: 'ランキング' };
     this.e.panelTitle.textContent = titles[name] || '';
     this.e.panel.querySelector('.back').hidden = !this.panelBack;
     this.e.panelBody.innerHTML = this['html_' + name]();
@@ -8419,6 +8794,7 @@ class UI {
     const sky = sh ? '<div class="grp"><h3>THIS SKY</h3><p class="lead skyInfo"><b>' + esc(sh.info.ja) + '</b>　<span class="num">' + esc(sh.info.id) + '</span><br>' +
       esc(sh.info.con) + '　' + esc(sh.info.dist) + '<br>' + esc(sh.info.note.replace(/\|/g, '')) + '</p></div>' : '';
     return (play ? '<div class="acts"><button class="btn primary" data-a="resume">' + ICON('play') + '再開</button><button class="btn" data-a="restart">' + ICON('restart') + '最初から</button><button class="btn" data-a="title">' + ICON('home') + 'ホーム</button></div>' : '') + sky +
+      '<div class="grp nav"><h3>RANKING</h3>' + this.navRow('rank', 'rank', 'ランキング', !RANK.on ? 'サイト版で|参加できます' : RANK.joined() ? RANK.name() + '|として参加中' : '友だちと|スコアを競えます') + '</div>' +
       '<div class="grp nav"><h3>SAVE</h3>' + this.navRow('transfer', 'key', '引き継ぎコード', EPHEMERAL ? 'この環境では、|ブラウザを終了すると|記録が消えることがあります' : '記録とつづきを|コードで控えられます') + '</div>' +
       '<div class="grp"><h3>SOUND</h3>' + this.sw('music', 'BGM') + this.sw('sound', '効果音') + '</div>' +
       '<div class="grp"><h3>DISPLAY</h3>' + this.sw('shake', '画面の揺れ') + (haptic ? this.sw('haptics', '振動') : '') + this.sw('reduce', 'モーション軽減', '揺れ・閃光・流れ星を抑えます') +
@@ -8439,6 +8815,7 @@ class UI {
     const n = d.ach ? ACHV.filter((a) => d.ach[a[0]]).length : 0;
     if (n) parts.push('実績 ' + n + ' / ' + ACHV.length);
     if (d.save) parts.push('つづき SCORE ' + fmt(d.save.score || 0));
+    if (d.rank && d.rank.name) parts.push('ランキング ' + RANK.cleanName(d.rank.name));
     return parts.map((x) => '<span class="nw">' + esc(x) + '</span>').join('　');
   }
   html_transfer() {
@@ -8589,13 +8966,13 @@ class UI {
       ['限界ライン', '天体が内側の円からはみ出したまま止まって' + PHYS.overTime + '秒たつと、ゲームオーバーです。はみ出した場所の円が赤く変わり、外側の細い線が' + PHYS.overTime + '秒かけて伸びきると終了します。円の内側へ戻れば、線は縮みます。'],
       ['その先へ', '赤色超巨星どうしが合体すると、ブラックホールが誕生します。'],
       ['引き継ぎ', 'メニューの「引き継ぎコード」で、記録とつづきのゲームをひとつのコードにして控えられます。データが消えたときや別の端末でも、そのコードで元に戻せます。'],
+      ['ランキング', RANK.on ? 'ニックネームを決めて参加すると、それから遊んだゲームのスコアが「今週」と「歴代」のランキングに載ります。週は月曜日に切りかわります。' :
+        'サイト版のENDPOINTでは、ニックネームを決めて友だちとスコアを競えます。'],
     ];
     let evo = '';
     for (let lv = 1; lv <= MAX_LV; lv++) {
       const L = LEVELS[lv], found = lv <= g.maxLv || g.dev;
-      const pal = L.pal, c1 = 'rgb(' + pal[0].map((v) => Math.round(v * 255)).join(',') + ')', c2 = 'rgb(' + pal[1].map((v) => Math.round(v * 255)).join(',') + ')';
-      const cls = lv === MAX_LV ? ' bh' : L.kind === 'star' ? ' star' : (lv === 8 || lv === 9) ? ' ring' : '';
-      evo += '<li class="' + (found ? '' : 'no') + '"><span class="n num">' + String(lv).padStart(2, '0') + '</span><i class="sp' + cls + '" style="--c1:' + c1 + ';--c2:' + c2 + '"></i>' +
+      evo += '<li class="' + (found ? '' : 'no') + '"><span class="n num">' + String(lv).padStart(2, '0') + '</span>' + SPH(lv) +
         '<span class="nm">' + esc(found ? L.ja : '未発見') + (found ? '<small>' + esc(L.en) + '</small>' : '') + '</span>' +
         (lv <= SPAWN_MAX ? '<span class="tag2">投入</span>' : '<span class="pt num">' + (lv === 1 ? '' : '+' + fmt(L.score)) + '</span>') + '</li>';
     }
@@ -8605,6 +8982,7 @@ class UI {
   wire(name) {
     const B = this.e.panelBody, g = this.g;
     if (name === 'transfer') this.wireTransfer();
+    if (name === 'rank') { this.wireRank(); return; }
     B.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = b.dataset.a; g.snd.click();
       if (a === 'resume') this.close();
@@ -8619,7 +8997,7 @@ class UI {
         this.close(); g.start();
       }
       else if (a === 'title') this.toTitle();
-      else if (a === 'textures' || a === 'credits' || a === 'howto' || a === 'records' || a === 'transfer') this.open(a, 'menu');
+      else if (a === 'textures' || a === 'credits' || a === 'howto' || a === 'records' || a === 'transfer' || a === 'rank') this.open(a, 'menu');
       else if (a === 'devbh') { this.close(); g.devBlackHole(); }
       else if (a === 'devall') { g.maxLv = MAX_LV; lsSet('pg_maxlv', MAX_LV); this.routeKey = ''; this.computeSlots(); b.textContent = '発見済みにしました'; }
       else if (a === 'devfps') { const f = this.e.fps; f.style.display = f.style.display === 'block' ? 'none' : 'block'; }
@@ -8657,6 +9035,176 @@ class UI {
     });
     const clr = document.getElementById('texClear');
     if (clr) clr.addEventListener('click', async () => { await this.tex.clearImports(); clr.textContent = '削除しました（再読み込みで元に戻ります）'; });
+  }
+  // ---------- ranking ----------
+  // the title screen: the way in, with this week's first place beside it once the board answers
+  titleRank() {
+    const p = this.e.rankBtn && this.e.rankBtn.querySelector('.p');
+    if (!p) return;
+    if (!RANK.on) { p.innerHTML = ''; return; }
+    RANK.leader().then((r) => {
+      if (this.mode !== 'title') return;
+      p.innerHTML = r ? '<span class="k">今週1位</span><b>' + esc(r.name) + '</b><span class="num">' + fmt(r.best) + '</span>' : '';
+    }, () => {});
+  }
+  // the result card: an invitation, the sending, the player's places, or why the score did not go
+  rankLine(st) {
+    const L = this.e.overRank, seq = ++this.rkSeqO;
+    this.rkOver = st;
+    if (!RANK.on || !(st.score > 0)) { L.hidden = true; return; }
+    L.hidden = false;
+    const set = (cls, html) => { if (seq === this.rkSeqO) { L.className = 'rkLine ' + cls; L.innerHTML = html; } };
+    const msg = (t) => ICON('rank') + '<span class="t">' + t + '</span>' + ICON('next', 'chev');
+    if (!RANK.joined()) { set('join', msg('ランキングに参加<small>このスコアも載せられます</small>')); return; }
+    set('wait', ICON('rank') + '<span class="t">ランキングに送っています…</span>');
+    const p = st.rank || RANK.ranks().then((ranks) => ({ ranks }));
+    p.then((res) => {
+      if (res && res.refused) { set('err', msg('このスコアは送れませんでした')); return; }
+      const r = (res && res.ranks) || {}, up = (res && res.up) || {};
+      const cell = (lab, n, isUp) => '<span class="c">' + lab + '<b class="num">' + (n ? n + '<small>位</small>' : '—') + '</b>' + (isUp ? '<i>更新</i>' : '') + '</span>';
+      set('done', msg(cell('今週', r.wk, res && res.wk && up[res.wk]) + cell('歴代', r.all, up.all)));
+    }, (e) => set('err', msg(e && e.kind === 'net' ? '通信できないため、あとで送ります' : 'いまはランキングに送れませんでした')));
+  }
+  rankLineAgain() { if (this.overShown && this.rkOver) { this.rkOver.rank = null; this.rankLine(this.rkOver); } }
+  html_rank() {
+    if (!RANK.on) {
+      return '<p class="lead">' + JP('ランキングには、|サイト版の|ENDPOINTで|参加できます。|サイト版なら、|記録も|消えにくくなります。') + '</p>' +
+        '<div class="tfActs"><a class="btn primary" href="' + esc(RANK.site) + '" target="_blank" rel="noopener">サイト版を開く</a></div>' +
+        '<p class="lead rkSite num">' + esc(RANK.site.replace(/^https:\/\//, '').replace(/\/$/, '')) + '</p>';
+    }
+    const wk = this.rkTab !== 'all', joined = RANK.joined();
+    return '<p class="tfMsg rkFlash" id="rkFlash" role="status" aria-live="polite"></p>' + (joined ? '' : this.rkJoinHtml()) +
+      '<div class="grp rkBoard"><div class="rkHead"><div class="seg" role="group" aria-label="期間"><button data-rk="wk" aria-pressed="' + wk + '">今週</button>' +
+      '<button data-rk="all" aria-pressed="' + !wk + '">歴代</button></div><span class="rkWhen" id="rkWhen"></span></div>' +
+      '<ol class="rkList" id="rkList" aria-live="polite"></ol></div>' +
+      (joined ? this.rkYouHtml() : '') +
+      '<p class="lead rkNote">' + JP('参加したあとに|遊んだゲームの|スコアが載ります。|週は|月曜日に|切りかわります。') + '</p>';
+  }
+  rkInput(id, v, label) {
+    return '<input id="' + id + '" class="rkIn" type="text" value="' + esc(v) + '" maxlength="40" placeholder="' + RANK.NAME_MAX + '文字まで" aria-label="' + label + '" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">';
+  }
+  rkJoinHtml() {
+    const pre = RANK.preBest();
+    return '<div class="grp rkJoin"><h3>JOIN</h3><p class="lead">' + JP('ニックネームを|決めると、|あなたのスコアが|ランキングに|載ります。|送るのは、|ニックネームと|スコアだけです。') + '</p>' +
+      (pre ? '<p class="lead rkPre">' + JP('参加すると、|これまでの|最高スコア ' + fmt(pre) + ' も|載ります。') + '</p>' : '') +
+      '<form class="rkForm" id="rkJoin" autocomplete="off" novalidate>' + this.rkInput('rkName', '', 'ニックネーム') + '<button class="btn primary" type="submit">参加する</button></form>' +
+      '<p class="tfMsg" id="rkJoinMsg" role="status" aria-live="polite"></p></div>';
+  }
+  rkYouHtml() {
+    return '<div class="grp rkYou"><h3>YOU</h3><div class="rowi"><span>ニックネーム<small id="rkMe">' + esc(RANK.name()) + '</small></span><button class="textBtn" data-r="rename">変更</button></div>' +
+      '<form class="rkForm" id="rkRename" autocomplete="off" novalidate hidden>' + this.rkInput('rkNew', RANK.name(), '新しいニックネーム') + '<button class="btn" type="submit">保存</button></form>' +
+      '<p class="tfMsg" id="rkYouMsg" role="status" aria-live="polite"></p>' +
+      '<button class="rowi" data-r="leave"><span>ランキングから抜ける<small>あなたの名前とスコアを消します</small></span></button></div>';
+  }
+  rkRow(r, rank, me) {
+    return '<li class="' + (me ? 'me' : '') + (rank === 1 ? ' first' : '') + '"><span class="n num">' + rank + '</span>' + SPH(r.top) +
+      '<span class="who"><b>' + esc(r.name) + '</b><small>' + (me ? '<i>あなた</i>' : '') + esc(LEVELS[r.top].ja) + (r.top === MAX_LV && r.bh > 1 ? ' ×' + r.bh : '') + '</small></span>' +
+      '<span class="sc num">' + fmt(r.best) + '</span></li>';
+  }
+  rkRows(rows, board) {
+    if (!rows.length) return '<li class="rkEmpty">' + JP((board === 'all' ? 'まだ誰も|載っていません。' : '今週は|まだ誰も|載っていません。') + '|最初の1人に|なりましょう。') + '</li>';
+    const uid = RANK.joined() ? RANK.uid() : '';
+    let html = '', prev = -1, rank = 0;
+    rows.forEach((r, i) => { if (r.best !== prev) { rank = i + 1; prev = r.best; } html += this.rkRow(r, rank, !!uid && r.uid === uid); });
+    return html;
+  }
+  wireRank() {
+    const B = this.e.panelBody, g = this.g;
+    if (!RANK.on) return;
+    const list = B.querySelector('#rkList'), when = B.querySelector('#rkWhen'), seq = ++this.rkSeqP;
+    const live = () => seq === this.rkSeqP && this.panelName === 'rank';
+    const say = (el, text, err) => { if (el) { el.textContent = text; el.classList.toggle('err', !!err); } };
+    const show = async (maxAge) => {
+      const now = RANK.now(), all = this.rkTab === 'all', board = all ? 'all' : RANK.weekOf(now);
+      when.textContent = all ? 'これまでのすべて' : RANK.weekLabel(now);
+      if (list.dataset.b !== board || !list.querySelector('li:not(.rkLoad)')) list.innerHTML = '<li class="rkLoad">読み込んでいます…</li>';
+      list.dataset.b = board;
+      try {
+        const rows = await RANK.list(board, maxAge);
+        if (!live() || list.dataset.b !== board) return;
+        list.innerHTML = this.rkRows(rows, board);
+        // the player, when below the list
+        const uid = RANK.uid(), mine = RANK.mine(board);
+        if (RANK.joined() && uid && mine && rows.length >= 50 && !rows.some((r) => r.uid === uid)) {
+          const n = await RANK.rankOf(board, mine.best).catch(() => 0);
+          if (n && live() && list.dataset.b === board) list.insertAdjacentHTML('beforeend', '<li class="gap" aria-hidden="true">⋮</li>' + this.rkRow({ name: RANK.name(), best: mine.best, top: mine.top, bh: mine.bh }, n, true));
+        }
+      } catch (e) {
+        if (!live() || list.dataset.b !== board) return;
+        list.innerHTML = '<li class="rkEmpty">' + JP('読み込めませんでした。|通信を|確認してください。') + '<button class="textBtn" data-again>もう一度読み込む</button></li>';
+        list.querySelector('[data-again]').addEventListener('click', () => { g.snd.click(); show(0); });
+      }
+    };
+    B.querySelectorAll('[data-rk]').forEach((b) => b.addEventListener('click', () => {
+      g.snd.click(); this.rkTab = b.dataset.rk;
+      B.querySelectorAll('[data-rk]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      show();
+    }));
+    // after joining or leaving: the panel drawn again, with a line saying what happened (a toast if it was closed)
+    const reopen = (text) => {
+      if (this.panelName === 'rank') { this.open('rank', this.panelBack); const f = this.e.panelBody.querySelector('#rkFlash'); if (f) f.textContent = text; }
+      else this.toast(text, 2800);
+      this.rankLineAgain();
+    };
+    // joining
+    const jf = B.querySelector('#rkJoin');
+    if (jf) jf.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const inp = jf.querySelector('input'), btn = jf.querySelector('button'), msg = B.querySelector('#rkJoinMsg');
+      if (btn.disabled) return;
+      const n = RANK.cleanName(inp.value);
+      if (!n) { say(msg, 'ニックネームを入れてください', true); return; }
+      if (RANK.count(inp.value) > RANK.NAME_MAX) { say(msg, RANK.NAME_MAX + '文字までにしてください', true); return; }
+      g.snd.click(); btn.disabled = true; say(msg, '参加しています…');
+      try { inp.blur(); } catch (e) { /* ignore */ }
+      try { await RANK.join(n); reopen(n + ' さん、参加しました'); }
+      catch (e) {
+        if (e.kind === 'net' && RANK.joined()) reopen('参加しました。通信できるときにスコアを送ります');
+        else if (jf.isConnected) { btn.disabled = false; say(msg, e.kind === 'net' ? '通信できませんでした。電波のよいところで、もう一度お試しください' : 'いまは参加できませんでした。時間をおいて、もう一度お試しください', true); }
+      }
+    });
+    // a new nickname, and leaving
+    const ym = B.querySelector('#rkYouMsg'), rf = B.querySelector('#rkRename');
+    const leaveLabel = (warn) => (warn ? 'もう一度押すと抜けます' : 'ランキングから抜ける') + '<small>あなたの名前とスコアを消します</small>';
+    B.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', async () => {
+      g.snd.click();
+      if (b.dataset.r === 'rename') {
+        rf.hidden = !rf.hidden; say(ym, '');
+        if (!rf.hidden) { const i = rf.querySelector('input'); i.value = RANK.name(); try { i.focus(); i.select(); } catch (e) { /* ignore */ } }
+        return;
+      }
+      if (!b.classList.contains('warn')) {
+        b.classList.add('warn'); b.querySelector('span').innerHTML = leaveLabel(true);
+        clearTimeout(this.rkLeaveT); this.rkLeaveT = setTimeout(() => { if (b.isConnected) { b.classList.remove('warn'); b.querySelector('span').innerHTML = leaveLabel(false); } }, 3500);
+        return;
+      }
+      clearTimeout(this.rkLeaveT); b.disabled = true; say(ym, '消しています…');
+      try { await RANK.leave(); reopen('ランキングから抜けました'); }
+      catch (e) { if (b.isConnected) { b.disabled = false; b.classList.remove('warn'); b.querySelector('span').innerHTML = leaveLabel(false); say(ym, '通信できないため、いまは抜けられません。あとでもう一度お試しください', true); } }
+    }));
+    if (rf) rf.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const inp = rf.querySelector('input'), btn = rf.querySelector('button');
+      if (btn.disabled) return;
+      const n = RANK.cleanName(inp.value);
+      if (!n) { say(ym, 'ニックネームを入れてください', true); return; }
+      if (RANK.count(inp.value) > RANK.NAME_MAX) { say(ym, RANK.NAME_MAX + '文字までにしてください', true); return; }
+      g.snd.click(); btn.disabled = true; say(ym, '変えています…');
+      try { inp.blur(); } catch (e) { /* ignore */ }
+      let note = '';
+      try { await RANK.rename(n); }
+      catch (e) {
+        if (e.kind !== 'net') { if (rf.isConnected) { btn.disabled = false; say(ym, 'いまは変えられませんでした。時間をおいて、もう一度お試しください', true); } return; }
+        note = '通信できないため、次にスコアを送るときにランキングの名前も変わります';
+      }
+      if (!rf.isConnected) return;
+      btn.disabled = false; rf.hidden = true;
+      B.querySelector('#rkMe').textContent = RANK.name();
+      say(ym, note || 'ニックネームを変えました');
+      show(0);
+    });
+    show(20e3);   // a board opened again within twenty seconds is not read again
+    RANK.flush().then((r) => { if (r && live()) show(0); }, () => {});
   }
   // ---------- gallery ----------
   openGallery() {
@@ -8711,7 +9259,7 @@ function boot() {
   try { R.init(); }
   catch (e) { console.error(e); ui.fatal('描画の初期化に失敗しました（' + e.message + '）。ページを再読み込みしてください。'); return; }
   ui.bind(game, R);
-  window.__pg = { game, R, ui, PHYS, LEVELS, BH, SPAWN, SAVE_CODE, EPH: EPHEMERAL, XMAS };
+  window.__pg = { game, R, ui, PHYS, LEVELS, BH, SPAWN, SAVE_CODE, EPH: EPHEMERAL, XMAS, RANK };
 
   // The studio's mark comes first, lit with its chime for two seconds, while the game loads behind it. A browser lets
   // a page make a sound only after a touch, so unless sound may start at once (or is switched off) the mark waits,
