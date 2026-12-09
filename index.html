@@ -278,6 +278,11 @@ button.rowi:active{transform:none;filter:none;background:rgba(255,255,255,.03)}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .msg{min-height:1.4em;margin:var(--s2) 0;font-size:12px;color:var(--gold2)}
 .devRow{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+/* a newer version of the site */
+.upd{position:absolute;left:50%;top:calc(var(--st) + 10px);z-index:30;display:flex;align-items:center;gap:var(--s2);width:max-content;max-width:calc(100% - 24px);padding:6px 4px 6px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(9,13,21,.94);font-size:13px;line-height:1.4;color:var(--ink);pointer-events:auto;transform:translateX(-50%);box-shadow:0 8px 28px rgba(0,0,0,.5);animation:updIn .6s var(--e-soft) backwards}
+@keyframes updIn{0%{opacity:0;transform:translate(-50%,-6px)}100%{opacity:1;transform:translate(-50%,0)}}
+.upd .btn{flex:none;min-height:38px;padding:0 16px;font-size:13px}
+.upd .icon{flex:none;width:38px;height:38px}
 /* collection: the title's way in, the result card's gauge, the comet's reveal, the list */
 .tLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 var(--s2);max-width:100%}
 @media (max-width:519px){.tLinks.cm #rankBtn .p{display:none}}   /* with a comet waiting, both stay on one line, clear of the bright horizon */
@@ -288,16 +293,30 @@ button.rowi:active{transform:none;filter:none;background:rgba(255,255,255,.03)}
 .cmLine.ready .t{color:var(--gold)}
 .cmLine .t>span{display:block;width:100%}
 .cmLine .t b{font-size:15px;font-weight:400;color:var(--ink)}
-#reveal{flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(3,5,8,0) 52%,rgba(3,5,8,.9) 82%)}
+#reveal{flex-direction:column;justify-content:flex-end}
+#reveal::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,8,0) 52%,rgba(3,5,8,.9) 82%);opacity:0;transition:opacity 1.2s var(--e-soft);pointer-events:none}
+#reveal.titled::before{opacity:1}
+/* the film: letterbox while it runs, gone when the title comes */
+.rvLb{position:absolute;left:0;right:0;z-index:1;height:calc(var(--st) + 7.5vh);background:#000;transform:scaleY(0);transition:transform 1.1s var(--e-soft);pointer-events:none}
+.rvLb.top{top:0;transform-origin:50% 0}.rvLb.bot{bottom:0;height:calc(var(--sb) + 7.5vh);transform-origin:50% 100%}
+#reveal.film .rvLb{transform:scaleY(1)}
+.rvSkipL{position:absolute;z-index:2;right:calc(var(--gxr) - 6px);top:calc(var(--st) + 10px);display:flex;align-items:center;gap:2px;font-size:11px;letter-spacing:.24em;color:var(--ink2);opacity:0;transition:opacity .8s var(--e-soft) 1.2s}
+.rvSkipL .ic{width:16px;height:16px}
+#reveal.film .rvSkipL{opacity:.75}
 .rvSkip{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:0}
 .rvSkip[hidden]{display:none}
 button.rvSkip:active{transform:none}
-.rvInfo{position:relative;width:min(520px,100%);padding:0 var(--s1) var(--s2);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .8s var(--e-soft),transform .8s var(--e-soft),visibility .8s}
-.rvInfo.on{opacity:1;visibility:visible;transform:none}
+.rvInfo{position:relative;z-index:2;width:min(520px,100%);padding:0 var(--s1) var(--s2);visibility:hidden;transition:visibility 0s 1s}
+.rvInfo.on{visibility:visible;transition:none}
+/* the title, as a film's: each line in turn, the English settling to its spacing */
+.rvInfo>*{opacity:0;transform:translateY(10px);transition:opacity 1s var(--e-soft),transform 1s var(--e-soft),letter-spacing 2s var(--e-soft)}
+.rvInfo.on>*{opacity:1;transform:none}
+.rvInfo.on>:nth-child(2){transition-delay:.2s}.rvInfo.on>:nth-child(3){transition-delay:.5s}.rvInfo.on>:nth-child(4){transition-delay:.85s}.rvInfo.on>:nth-child(5){transition-delay:1.15s}
 .rvTier{margin:0;font-size:11px;letter-spacing:.24em;color:var(--ink2)}
 .rvTier.R{color:#a8c8ff}.rvTier.SR,.rvTier.EV{color:var(--gold)}
 #rvName{margin:var(--s2) 0 0;font-size:clamp(28px,8vw,38px);font-weight:300;line-height:1.15;letter-spacing:.06em}
-#rvEn{margin:var(--s2) 0 var(--s3);font-size:11px;letter-spacing:.28em;color:var(--ink2)}
+#rvEn{margin:var(--s2) 0 var(--s3);font-size:11px;letter-spacing:.62em;color:var(--ink2)}
+.rvInfo.on #rvEn{letter-spacing:.28em}
 #rvNote{margin:0 0 var(--s4);font-size:15px;line-height:1.7}
 .rvActs{display:flex;gap:var(--s2)}
 .rvActs .btn{flex:1;min-width:0}
@@ -699,7 +718,8 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
     <div class="sheet"><header><button class="icon back" hidden aria-label="戻る"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="panelTitle"></h2><button class="icon close" aria-label="閉じる"><svg class="ic"><use href="#i-close"/></svg></button></header><div id="panelBody"></div></div>
   </section>
   <section id="reveal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="rvName">
-    <button class="rvSkip" id="rvSkip" aria-label="演出をとばす"></button>
+    <i class="rvLb top" aria-hidden="true"></i><i class="rvLb bot" aria-hidden="true"></i>
+    <button class="rvSkip" id="rvSkip" aria-label="演出をとばす"><span class="rvSkipL">SKIP<svg class="ic"><use href="#i-next"/></svg></span></button>
     <div class="rvInfo" id="rvInfo">
       <p class="rvTier" id="rvTier"></p>
       <h2 id="rvName"></h2>
@@ -729,7 +749,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
 (() => {
 'use strict';
 // ===== 00 config: every tunable number of the game lives here =====
-const VERSION = '1.27.0';
+const VERSION = '1.28.0';
 const SKY_PAD = 1.12;
 // The principal sight of each game's sky (FS_HERO draws them in this order). Distances as NASA gives them.
 // rot: how far the object may be turned from game to game (radians); the pillars and the horse keep upright.
@@ -6160,22 +6180,53 @@ class Sound {
     this.tone(this.pitch(lv, 0), t + 0.04, 1.6, 0.03, 'triangle', 0.8);
     this.tone(this.pitch(lv, 0) * 1.5, t + 0.1, 1.3, 0.014, 'sine', 0.85);
   }
-  // ---------- the collection ----------
-  // the comet that brings a look: a breath of air that swells as it nears the middle and passes; more shimmer
-  // for a rarer one
-  cometCall(r) {
-    if (!this.ok()) return; const t = this.ctx.currentTime + 0.02;
-    this.sweepNoise(t, 1.7, 700, 5200, 0.016, 1.6, 0.85);
-    this.sweepNoise(t + 1.6, 1.9, 5200, 900, 0.011, 1.6, 0.9);
-    this.glide(523.25, 1046.5, t + 0.7, 1.1, 0.007, 'sine', 0.9);
-    if (r !== 'N') [1567.98, 2093, 2637.02].forEach((f, i) => this.tone(f, t + 1.25 + i * 0.09, 0.9, 0.006, 'sine', 0.95));
-  }
-  // the look appears: three bells, four for a rare one, six over a low note for a super rare one
-  lookReveal(r) {
-    if (!this.ok()) return; const t = this.ctx.currentTime + 0.02;
-    const notes = r === 'SR' ? [523.25, 659.26, 783.99, 1046.5, 1318.51, 1567.98] : r === 'R' ? [587.33, 739.99, 880, 1174.66] : [659.26, 880, 1318.51];
-    notes.forEach((f, i) => this.bell(t + i * 0.11, f, r === 'SR' ? 0.03 : 0.024, i % 2 ? 0.25 : -0.25));
-    if (r === 'SR') this.tone(130.81, t, 3.0, 0.03, 'triangle', 0.85);
+  // ---------- the collection: the comet's film score ----------
+  // On the film's own buses (cineBegin): a low organ drone under a hush, a shimmer as the comet comes (bells for a
+  // rare one, a soft choir for a super rare one), air rushing past at the turn with a Doppler fall, a deep bloom at
+  // the seed, the chord as the look rises, a last bell under the title. Released when the scene closes.
+  cometFilm(cue, r) {
+    if (!this.ctx) return;
+    const c = this.ctx, t = c.currentTime + 0.02;
+    const A = 55, sr = r === 'SR', rare = r !== 'N';
+    if (cue === 'begin') {
+      this.cineBegin('full');
+      this.hall();
+      this.organ(A, t, 0.016, 2.6, 9, 3.5, 0, 0.7);
+      this.organ(A * 1.5, t + 0.4, 0.009, 2.6, 8.6, 3.5, 0, 0.7);
+      return;
+    }
+    if (!this.cm) return;
+    if (cue === 'approach') {
+      // a high shimmer opening up (A major: A, C#, E an octave and more above)
+      [[880, -0.3], [1108.73, 0.3], [1318.51, 0]].forEach(([f, p], i) => this.cv([['triangle', f, 0, 0.5, -4], ['sine', f, 0, 0.5, 5]],
+        { t: t + i * 0.25, vol: 0.006, a: 2.2, hold: 2.4, r: 2.6, pan: p, wet: 0.9, cut: 1200, cut2: 5200, cutT: 2.6 }));
+      if (rare) for (let i = 0; i < (sr ? 7 : 4); i++) this.bell(t + 0.6 + i * 0.36 + Math.random() * 0.1, [1760, 2217.46, 2637.02, 3520][i % 4], 0.006, Math.random() * 1.2 - 0.6);
+      if (sr) [220, 277.18, 329.63].forEach((f, i) => this.cv([['sawtooth', f, 0, 0.35, -7], ['sawtooth', f, 0, 0.35, 6], ['sine', f * 2, 0, 0.2, 0]],
+        { t: t + 0.3 + i * 0.15, vol: 0.0045, a: 2.0, hold: 3.0, r: 2.5, pan: (i - 1) * 0.4, wet: 0.95, cut: 700, cut2: 1500, cutT: 3 }));
+      return;
+    }
+    if (cue === 'peri') {
+      this.sweepNoise(t, 1.1, 300, 5200, 0.02, 1.2, 0.8);
+      this.sweepNoise(t + 1.0, 1.8, 5200, 700, 0.014, 1.2, 0.9);
+      this.glide(1480, 420, t + 0.5, 1.7, 0.006, 'sine', 0.85);
+      this.boom(t + 0.7, 92, 36, 2.4, sr ? 0.05 : 0.04);
+      return;
+    }
+    if (cue === 'seed') {
+      this.boom(t, 70, 30, 2.6, 0.045);
+      this.sweepNoise(t + 0.05, 0.9, 400, 9000, 0.012, 0.7, 0.95, 'highpass');
+      return;
+    }
+    if (cue === 'emerge') {
+      // the chord, low to high, held while the look forms
+      const ch = sr ? [110, 164.81, 220, 277.18, 329.63, 440] : rare ? [110, 164.81, 220, 277.18, 329.63] : [110, 164.81, 220, 329.63];
+      ch.forEach((f, i) => this.organ(f, t + i * 0.07, 0.0085, 0.5, 2.6, 3.2, (i % 2 ? 0.25 : -0.25), 0.8));
+      const notes = sr ? [440, 554.37, 659.26, 880, 1108.73, 1318.51, 1760] : rare ? [554.37, 659.26, 880, 1108.73, 1318.51] : [659.26, 880, 1318.51];
+      notes.forEach((f, i) => this.bell(t + 0.35 + i * 0.12, f, sr ? 0.026 : 0.022, i % 2 ? 0.3 : -0.3));
+      return;
+    }
+    if (cue === 'title') { this.bell(t + 0.1, 1760, 0.012, 0); if (sr) this.bell(t + 0.32, 2637.02, 0.008, 0.3); return; }
+    if (cue === 'end') { this.cineRelease(1.6); this.cineEnd(false); }
   }
   // ---------- special bodies ----------
   glide(f0, f1, t, dur, vol, type = 'sine', wet = 0.5, pan = 0) {
@@ -6440,8 +6491,9 @@ const REDUCED = (() => { try { return matchMedia('(prefers-reduced-motion: reduc
 const TRANSFER_SETTINGS = ['music', 'sound', 'shake', 'haptics', 'reduce', 'flash', 'cine'];
 const HUD_LIGHT = { pos: [-2000, 1600, 2600], col: [1.32, 1.28, 1.22], amb: 0.07, l2: null };
 const GAL_LIGHT = { pos: [-3000, 1150, 1900], col: [1.55, 1.5, 1.42], amb: 0.02, l2: null };
-// the comet that brings a look: the whole flight, and when it turns round the middle (the look appears just after)
-const RV = { fly: 3.6, turn: 1.8 };
+// the comet's film (film seconds): the hush, the turn round the middle, the seed of light, the look rising and
+// formed, the title
+const RV = { hush: 1.0, peri: 3.7, seed: 4.55, emerge: 5.0, formed: 7.0, title: 7.4 };
 const RARE_GOLD = [1, 0.84, 0.52];
 
 class Game {
@@ -6721,7 +6773,7 @@ class Game {
     if (tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'INPUT') && k !== 'Escape') return;
     if (down && k === 'Escape' && this.cine.active && this.mode === 'replay') { this.cine.skip(); return; }
     // the comet's scene: a key skips the flight; Escape leaves once the look is shown
-    if (this.rv) { if (down) { if (this.rv.t < RV.fly) this.skipReveal(); else if (k === 'Escape') this.endReveal(); } return; }
+    if (this.rv) { if (down) { if (this.rv.ft < RV.title) this.skipReveal(); else if (k === 'Escape') this.endReveal(); } return; }
     if (down && (k === 'Escape' || k === 'p')) { this.ui.toggleMenu(); return; }
     if (this.gal.open) { if (down && (k === 'ArrowLeft' || k === 'ArrowRight')) this.ui.galStep(k === 'ArrowLeft' ? -1 : 1); return; }
     if (down && this.mode === 'title' && (k === ' ' || k === 'Enter')) { if (this.saveData) this.continueSaved(); else this.start(); e.preventDefault(); return; }
@@ -7643,18 +7695,21 @@ class Game {
     if (comets.length || novas.length) S.spx = { layer: S.layers.indexOf(field), comets, novas };
     if (!lenses.length) S.lenses = null;
   }
-  // ---------- the comet (the collection) ----------
-  // A called comet falls in from the sky on a parabola round the middle (fast at the turn, slow far out, as
-  // Kepler has it) and goes out again. Its tails point away from the middle, as a real comet's point away from the
-  // Sun, and their colours tell the rarity: white (normal), blue (rare), blue and gold, two tails (super rare).
-  // Where it turned, the new look appears. A tap skips to it; with reduced motion there is no flight.
+  // ---------- the comet (the collection): a short film ----------
+  // Letterbox, the sky hushes, and far off a point of light: a comet falls in on a parabola round the middle (slow
+  // far out, fast at the turn, as Kepler has it), growing as it nears; its tails always point away from the middle,
+  // as a real comet's point away from the Sun, and their colours tell the rarity: white (normal), blue (rare), gold
+  // and blue, two tails and a companion (super rare). The turn is in slow motion, shedding sparks; where it turned a
+  // seed of light is left, its dust spirals in, and the new look rises out of the dark as the light sweeps across
+  // it. Then the title. A tap skips to the end; reduced motion shows only the end; the flash setting tempers peaks.
   callComet() {
     if (this.rv) return null;
     const k = COLL.pull();
     if (!k) return null;
-    this.rv = { k, t: this.settings.reduce ? RV.fly : 0, view: false, th: -2.2 + Math.random() * 1.2, dir: Math.random() < 0.5 ? 1 : -1, sounded: 0 };
+    this.rv = this.newReveal(k, false);
     if (k.x) this.keepsakeArt();
     this.snd.unlock();
+    if (!this.rv.quiet) this.snd.cometFilm('begin', k.r);
     this.ui.reveal(this.rv);
     return k;
   }
@@ -7662,64 +7717,149 @@ class Game {
   showLook(id) {
     const k = SKIN[id];
     if (!k || this.rv) return;
-    this.rv = { k, t: RV.fly, view: true, th: 0, dir: 1, sounded: 2 };
+    this.rv = this.newReveal(k, true);
     if (k.x) this.keepsakeArt();
     this.ui.reveal(this.rv);
   }
-  endReveal() { this.rv = null; this.ui.revealEnd(); }
-  skipReveal() { if (this.rv && this.rv.t < RV.fly) this.rv.t = RV.fly; }
+  newReveal(k, view) {
+    const quiet = view || this.settings.reduce;
+    const fx = new FX(); fx.flashScale = this.fx.flashScale;
+    return { k, view, quiet, t: 0, ft: quiet ? RV.formed - 0.6 : 0, th: -2.25 + Math.random() * 0.9, dir: Math.random() < 0.5 ? 1 : -1, cue: {}, fx, card: false,
+      col: k.r === 'SR' ? [1.0, 0.78, 0.42] : k.r === 'R' ? [0.55, 0.74, 1.0] : [0.9, 0.94, 1.0], met: [] };
+  }
+  endReveal() {
+    if (this.rv && !this.rv.quiet) this.snd.cometFilm('end');
+    this.rv = null; this.ui.revealEnd();
+  }
+  skipReveal() {
+    const v = this.rv;
+    if (!v || v.ft >= RV.title) return;
+    v.ft = RV.title - 0.02; v.fx = new FX(); v.fx.flashScale = this.fx.flashScale;
+    if (!v.quiet && !v.cue.emerge) { v.cue.emerge = 1; this.snd.cometFilm('emerge', v.k.r); }
+  }
   // the Christmas picture of the Sun, for a keepsake after the season
   keepsakeArt() { if (!XMAS && COLL.got('xmas26-sun')) this.R.xmasArt(true); }
-  revealTick(dt) {
-    const v = this.rv;
-    v.t += dt;
-    if (!v.view) {
-      if (v.sounded === 0 && v.t > 0.15) { v.sounded = 1; this.snd.cometCall(v.k.r); }
-      if (v.sounded === 1 && v.t > RV.turn + 0.35) { v.sounded = 2; this.snd.lookReveal(v.k.r); }
-    }
-    if (v.t > RV.fly && !v.card) { v.card = true; this.ui.revealCard(v); }
+  // the comet's place on its parabola at film time ft (world units round the middle), and how near it is
+  rvComet(v, ft) {
+    const tt = (ft - RV.peri) * 3.6;   // Barker: time ~ D + D^3/3
+    const q = Math.sqrt(9 * tt * tt / 4 + 1), D = Math.cbrt(1.5 * tt + q) + Math.cbrt(1.5 * tt - q);
+    const nu = 2 * Math.atan(D) * v.dir, peri = 0.3, rr = peri * (1 + D * D), a = v.th + nu;
+    return { x: Math.cos(a) * rr, y: Math.sin(a) * rr, rr, D, near: clamp(peri / rr, 0, 1), out: Math.atan2(Math.sin(a), Math.cos(a)) };
   }
-  revealState(S) {
-    const L = this.L, v = this.rv, k = v.k, lv = k.lv, t = v.t, I = INFO(lv);
-    S.looks = Object.assign({}, S.looks, { [lv]: k });
-    S.meteor = null; S.sleigh = null; S.snow = 0;
-    // the stage: the middle a little above centre, clear of the card below
-    const cx = L.w / 2, cy = L.land ? L.h * 0.46 : L.h * 0.38;
-    const scale = Math.min(L.w, L.h) * 0.36;
-    const view = { cx, cy, scale };
-    const layer = { view, bodies: [], light: GAL_LIGHT };
-    S.layers.push(layer);
-    // the new look: out of the light where the comet turned
-    const u = clamp((t - (RV.turn + 0.05)) / 1.1, 0, 1), e = easeOutCubic(u);
-    let r = Math.min(L.w * 0.3, L.h * 0.19) / scale;
-    r *= lv === 9 ? 0.6 : lv === 8 ? 0.85 : 1;
-    if (u > 0) {
-      if (lv === MAX_LV) {
-        const eht = k.u && k.u.eht ? 1 : 0;
-        S.bh = { layer: 0, x: 0, y: 0, rs: r / 4.0 * (0.85 + 0.15 * e), strength: e, disk: e, incl: eht ? 0.36 : 1.38, twist: -0.22 + Math.sin(this.rt * 0.2) * 0.05, fadeR: 16, eht, haze: eht ? 0 : 1 };
-      } else {
-        const o = this.bodyInst(lv, 0, 0, r * (0.9 + 0.1 * e), this.rt * 0.16, 0.5, I.roll * DEG, I.tilt * DEG, { alpha: e, intenMul: e });
-        layer.bodies.push(o);
+  revealTick(dt) {
+    const v = this.rv, k = v.k;
+    v.t += dt;
+    // slow motion through the turn
+    const slow = !v.quiet && v.ft > RV.peri - 0.45 && v.ft < RV.peri + 0.5;
+    const f0 = v.ft;
+    v.ft += dt * (slow ? 0.4 : 1);
+    const ft = v.ft, col = v.col, fs = v.fx.flashScale;
+    const at = (x) => f0 < x && ft >= x;
+    if (!v.quiet) {
+      if (at(RV.hush)) this.snd.cometFilm('approach', k.r);
+      if (at(RV.peri - 0.25)) this.snd.cometFilm('peri', k.r);
+      if (at(RV.seed)) { this.snd.cometFilm('seed', k.r); this.rvSeed(v); }
+      if (at(RV.emerge) && !v.cue.emerge) { v.cue.emerge = 1; this.snd.cometFilm('emerge', k.r); this.rvGather(v); }
+      // sparks shed through the turn, along the comet's way and outward
+      if (ft > RV.peri - 0.6 && ft < RV.peri + 0.55) {
+        const c = this.rvComet(v, ft), c2 = this.rvComet(v, ft + 0.02), vx = (c2.x - c.x) / 0.02, vy = (c2.y - c.y) / 0.02;
+        for (let i = 0; i < 3; i++) {
+          const a = c.out + (Math.random() - 0.5) * 1.6, sp = 0.15 + Math.random() * 0.5;
+          v.fx.add({ x: c.x, y: c.y, vx: vx * 0.25 + Math.cos(a) * sp, vy: vy * 0.25 + Math.sin(a) * sp, max: 0.5 + Math.random() * 0.8, s0: 0.006 + Math.random() * 0.006, s1: 0.002,
+            kind: 2, c: Math.random() < 0.35 ? [1, 1, 1] : col, a: 1.6 * (0.6 + 0.4 * fs), drag: 1.4, k3: 1.6 });
+        }
+      }
+      // rare and above: meteors cross the sky while it comes
+      if (k.r !== 'N' && ft > RV.hush + 0.3 && ft < RV.peri - 0.3 && v.met.length < (k.r === 'SR' ? 4 : 2) && Math.random() < dt * 1.3) {
+        const a = -2.4 + Math.random() * 0.5, x0 = 0.6 + Math.random() * 0.9, y0 = 0.9 + Math.random() * 0.7, sp = 2.2 + Math.random();
+        v.met.push(ft);
+        v.fx.add({ x: x0, y: y0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, max: 0.55, s0: 0.006, s1: 0.002, kind: 2, c: k.r === 'SR' && Math.random() < 0.5 ? [1, 0.84, 0.55] : [0.8, 0.88, 1], a: 1.4, drag: 0, k3: 5 });
       }
     }
-    // the comet
-    if (!v.view && t < RV.fly + 0.6) {
-      const f = clamp(t / RV.fly, 0, 1), tt = (f * 2 - 1) * 9.5;   // Barker's equation: time ~ D + D^3/3
-      const q = Math.sqrt(9 * tt * tt / 4 + 1), D = Math.cbrt(1.5 * tt + q) + Math.cbrt(1.5 * tt - q);
-      const nu = 2 * Math.atan(D) * v.dir, peri = 0.3;
-      const rr = peri * (1 + D * D), a = v.th + nu;
-      const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-      const out = Math.atan2(y, x), lag = -0.42 * v.dir * Math.sign(D || 1);
-      const near = clamp(peri / rr, 0, 1);
-      const fade = clamp(t / 0.5, 0, 1) * clamp((RV.fly + 0.6 - t) / 0.9, 0, 1);
-      const tier = k.r === 'SR' ? [1.0, 1.3, 1.0, 0] : k.r === 'R' ? [1.25, 0.3, 0.25, 0] : [0.3, 1.05, 0.0, 1];
-      const head = 0.026 + 0.014 * near;
-      S.spx = { layer: 0, comets: [[x, y, head, (0.55 + 0.75 * near * near) * fade, out, out + lag, 0.2 + 0.55 * near, 0.37 + v.th, tier[0], tier[1], tier[2], tier[3]]], novas: [] };
-      const o = this.bodyInst(SP.comet, x, y, head, 0, 0.5, 0, 0, { alpha: fade, intenMul: fade });
-      o.dx = Math.cos(out); o.dy = Math.sin(out);
-      layer.bodies.push(o);
+    v.fx.update(dt);
+    if (v.wave != null) v.wave += dt;
+    if (ft >= (v.quiet ? RV.formed - 0.3 : RV.title) && !v.card) { v.card = true; if (!v.quiet) this.snd.cometFilm('title', k.r); this.ui.revealCard(v); }
+  }
+  // where the comet turned: a seed of light, a ring of it going out, and (super rare) a second
+  rvSeed(v) {
+    const col = v.col, fs = v.fx.flashScale, sr = v.k.r === 'SR';
+    v.fx.add({ x: 0, y: 0, max: 2.2, s0: 0.05, s1: 0.32, kind: 4, c: col, a: 0.9 * (0.5 + 0.5 * fs), fade: 1.4 });
+    v.fx.add({ x: 0, y: 0, max: 1.5, s0: 0.06, s1: 0.8, kind: 3, c: col, a: 0.3, k3: 0.05, fade: 1.3 });
+    if (sr) v.fx.add({ x: 0, y: 0, max: 1.9, delay: 0.25, s0: 0.05, s1: 1.1, kind: 3, c: [1, 0.86, 0.6], a: 0.22, k3: 0.04, fade: 1.2 });
+    v.fx.add({ x: 0, y: 0, max: 1.1, s0: 0.75, s1: 0.4, kind: 5, c: [lerp(col[0], 1, 0.4), lerp(col[1], 1, 0.4), lerp(col[2], 1, 0.4)], a: 0.55 * fs, k3: 3.4, fade: 1.6 });
+    v.wave = 0;
+  }
+  // its dust, gathered back in a spiral to the middle, where the look forms
+  rvGather(v) {
+    const col = v.col, n = v.k.r === 'SR' ? 150 : v.k.r === 'R' ? 110 : 80, sp = v.dir;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, r = 0.45 + Math.random() * 0.75;
+      v.fx.add({ x: Math.cos(a) * r, y: Math.sin(a) * r, to: [0, 0], arc: (1.1 + Math.random() * 0.6) * sp, max: 0.9 + Math.random() * 0.9, delay: Math.random() * 0.5,
+        s0: 0.004 + Math.random() * 0.008, s1: 0.002, kind: 2, c: Math.random() < 0.3 ? [1, 1, 1] : col, a: 1.2 + Math.random(), drag: 0, k3: 1.2, fade: 0.6 });
     }
-    S.post.vignette = 0.5; S.post.bloom = 0.34;
+  }
+  revealState(S) {
+    const L = this.L, v = this.rv, k = v.k, lv = k.lv, ft = v.ft, I = INFO(lv), fs = v.fx.flashScale;
+    S.looks = Object.assign({}, S.looks, { [lv]: k });
+    S.meteor = null; S.sleigh = null; S.snow = 0;
+    const post = S.post;
+    // the comet, and the camera that leans to follow it
+    const film = !v.quiet && ft < RV.emerge + 1.2;
+    const c = film ? this.rvComet(v, ft) : null;
+    const lean = film ? Math.sin(Math.PI * clamp((ft - RV.hush * 0.6) / (RV.emerge + 0.4 - RV.hush * 0.6), 0, 1)) : 0;
+    const push = easeInOutSine(clamp(ft / RV.title, 0, 1));
+    const scale = Math.min(L.w, L.h) * 0.36 * (1 + 0.07 * push);
+    let cx = L.w / 2, cy = L.land ? L.h * 0.46 : L.h * 0.39;
+    if (c) { cx -= c.x * scale * 0.16 * lean; cy += c.y * scale * 0.16 * lean; }
+    const view = { cx, cy, scale };
+    // the look: out of the dark, the light sweeping round from behind it
+    const e = easeOutCubic(clamp((ft - RV.emerge) / (RV.formed - RV.emerge), 0, 1));
+    const sw = easeInOutSine(clamp((ft - RV.emerge - 0.2) / (RV.formed - RV.emerge + 0.4), 0, 1));
+    const lp = GAL_LIGHT.pos, l0 = [2900 * v.dir, 500, -2600];
+    const light = { pos: [lerp(l0[0], lp[0], sw), lerp(l0[1], lp[1], sw), lerp(l0[2], lp[2], sw)], col: GAL_LIGHT.col, amb: 0.02, l2: null };
+    const layer = { view, bodies: [], light };
+    S.layers.push(layer);
+    let r = Math.min(L.w * 0.3, L.h * 0.19) / scale;
+    r *= lv === 9 ? 0.6 : lv === 8 ? 0.85 : 1;
+    if (e > 0) {
+      if (lv === MAX_LV) {
+        const eht = k.u && k.u.eht ? 1 : 0;
+        S.bh = { layer: 0, x: 0, y: 0, rs: r / 4.0 * (0.85 + 0.15 * e), strength: e, disk: e, incl: eht ? 0.36 : 1.38, twist: -0.22 + Math.sin(this.rt * 0.2) * 0.05, fadeR: 16, eht, haze: eht ? 0 : 1,
+          reveal: [clamp((ft - RV.emerge) / 1.1, 0, 1), clamp((ft - RV.emerge - 0.6) / 1.2, 0, 1)] };
+      } else {
+        layer.bodies.push(this.bodyInst(lv, 0, 0, r * (0.8 + 0.2 * e), this.rt * 0.16, 0.5, I.roll * DEG, I.tilt * DEG, { alpha: Math.min(1, e * 1.4), intenMul: e }));
+      }
+    }
+    if (c && ft < RV.emerge + 1.1) {
+      // brighter and longer as it nears the middle; gone out far again
+      const fade = clamp((ft - RV.hush + 0.2) / 0.8, 0, 1) * clamp((RV.emerge + 1.1 - ft) / 0.9, 0, 1);
+      const nr = c.near, lag = -0.42 * v.dir * Math.sign(c.D || 1), head = 0.014 + 0.034 * Math.pow(nr, 0.8);
+      const tier = k.r === 'SR' ? [1.0, 1.35, 1.0, 0] : k.r === 'R' ? [1.3, 0.3, 0.25, 0] : [0.3, 1.1, 0.0, 1];
+      const glow = (0.32 + 0.95 * nr * nr) * fade * (0.8 + 0.2 * fs);
+      const comets = [[c.x, c.y, head, glow, c.out, c.out + lag, 0.2 + 1.05 * Math.pow(nr, 1.3), 0.37 + v.th, tier[0], tier[1], tier[2], tier[3]]];
+      const o = this.bodyInst(SP.comet, c.x, c.y, head, 0, 0.5, 0, 0, { alpha: fade, intenMul: fade });
+      o.dx = Math.cos(c.out); o.dy = Math.sin(c.out);
+      layer.bodies.push(o);
+      // super rare: a smaller golden companion a little behind
+      if (k.r === 'SR') {
+        const c2 = this.rvComet(v, ft - 0.32), h2 = head * 0.55;
+        comets.push([c2.x * 1.06, c2.y * 1.06, h2, glow * 0.6, c2.out, c2.out + lag * 1.2, 0.12 + 0.6 * Math.pow(c2.near, 1.3), 1.9 + v.th, 0.25, 1.3, 1.0, 0]);
+      }
+      S.spx = { layer: 0, comets, novas: [] };
+    }
+    layer.particles = v.fx.pack(0, 0);
+    // the frame: darker and pushed in while it comes, a ripple from the seed, the rarity's light
+    const hush = clamp(ft / RV.hush, 0, 1) * (1 - clamp((ft - RV.emerge) / 1.6, 0, 1));
+    const near = c ? c.near : 0;
+    post.exposure = 1 - 0.14 * hush;
+    post.vignette = 0.5 + 0.2 * hush;
+    post.bloom = 0.34 + 0.16 * near * near;
+    post.ca = 0.006 * near * near * (v.quiet ? 0 : 1);
+    const tk = clamp((ft - RV.hush) / 2.0, 0, 1) * (k.r === 'SR' ? 1 : k.r === 'R' ? 0.7 : 0);
+    post.tint = k.r === 'SR' ? [1, 1 - 0.03 * tk, 1 - 0.12 * tk] : [1 - 0.05 * tk, 1 - 0.02 * tk, 1];
+    if (v.wave != null && v.wave < 1.6) post.waves.push([cx / L.w, 1 - cy / L.h, v.wave * 0.55, 0.018 * (1 - v.wave / 1.6) * Math.pow(fs, 0.3)]);
+    S.bgZoom = 1 + 0.05 * push;
+    S.bgDrift[0] += (c ? -c.x * 0.006 * lean : 0);
     return S;
   }
   galleryState(S) {
@@ -9413,6 +9553,20 @@ class UI {
     const clr = document.getElementById('texClear');
     if (clr) clr.addEventListener('click', async () => { await this.tex.clearImports(); clr.textContent = '削除しました（再読み込みで元に戻ります）'; });
   }
+  // ---------- a newer version (site) ----------
+  offerUpdate(ver) {
+    if (this.updEl) return;
+    const b = document.createElement('div');
+    b.className = 'upd'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span>' + JP('新しいバージョン|（' + ver + '）が|あります') + '</span><button class="btn">更新する</button><button class="icon" aria-label="あとで">' + ICON('close') + '</button>';
+    b.querySelector('.btn').addEventListener('click', () => {
+      try { this.g.autosave(); this.g.saveRec(); } catch (e) { /* the page saves on leaving too */ }
+      location.replace(location.pathname + '?v=' + encodeURIComponent(ver));
+    });
+    b.querySelector('.icon').addEventListener('click', () => { b.remove(); });
+    document.getElementById('ui').appendChild(b);
+    this.updEl = b;
+  }
   // ---------- collection ----------
   titleComet() { const cm = COLL.canPull(); this.e.cometBtn.hidden = !cm; this.e.cometBtn.parentNode.classList.toggle('cm', cm); }
   // the result card: how far to the next comet, or that one can be called
@@ -9484,13 +9638,15 @@ class UI {
     e.rvTier.textContent = CL_TIER_EN[k.r] + (rv.view ? '' : '　新しい姿');
     e.rvName.textContent = k.ja; e.rvEn.textContent = k.en; e.rvNote.innerHTML = JP(k.note);
     e.rvInfo.classList.remove('on');
-    e.rvSkip.hidden = !!rv.view;
+    e.rvSkip.hidden = !!rv.quiet;
+    e.reveal.classList.remove('titled');
+    e.reveal.classList.toggle('film', !rv.quiet);
     this.rvUseState(k);
     e.reveal.classList.add('on');
   }
   revealCard() {
     const e = this.e;
-    e.rvSkip.hidden = true; e.rvInfo.classList.add('on');
+    e.rvSkip.hidden = true; e.reveal.classList.remove('film'); e.reveal.classList.add('titled'); e.rvInfo.classList.add('on');
     try { (e.rvUse.hidden || e.rvUse.disabled ? e.rvClose : e.rvUse).focus({ preventScroll: true }); } catch (err) { /* ignore */ }
   }
   rvUseState(k) {
@@ -9500,7 +9656,7 @@ class UI {
   }
   revealEnd() {
     const e = this.e;
-    e.reveal.classList.remove('on'); e.rvInfo.classList.remove('on');
+    e.reveal.classList.remove('on', 'film', 'titled'); e.rvInfo.classList.remove('on');
     document.body.classList.remove('rv');
     if (this.mode === 'title') this.titleComet();
     if (this.overShown) this.cometLine();
@@ -9878,6 +10034,23 @@ function boot() {
     if (game.mode === 'play' && !game.paused && !game.gal.open) ui.open('menu');
   });
   window.addEventListener('pagehide', () => { game.autosave(); game.saveRec(); });
+  // The site's copy, kept open for days as a home-screen app, looks now and then for a newer version of itself and
+  // offers to load it; the game in progress is saved first and comes back. (The address it loads is new to every
+  // cache, so the page is never the old one again.)
+  if (ON_SITE) {
+    let seen = 0;
+    const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+    const look = () => {
+      if (Date.now() - seen < 10 * 60e3) return;
+      seen = Date.now();
+      fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => {
+        const m = /const VERSION = '([0-9.]+)'/.exec(t);
+        if (m && newer(m[1], VERSION)) ui.offerUpdate(m[1]);
+      }).catch(() => {});
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+    setTimeout(look, 6000);
+  }
   // ask the browser to spare this page's storage when space runs low (decided quietly; Firefox would ask, so not there)
   try {
     const S = navigator.storage;
