@@ -312,6 +312,11 @@ button.rvSkip:active{transform:none}
 .rvInfo>*{opacity:0;transform:translateY(10px);transition:opacity 1s var(--e-soft),transform 1s var(--e-soft),letter-spacing 2s var(--e-soft)}
 .rvInfo.on>*{opacity:1;transform:none}
 .rvInfo.on>:nth-child(2){transition-delay:.2s}.rvInfo.on>:nth-child(3){transition-delay:.5s}.rvInfo.on>:nth-child(4){transition-delay:.85s}.rvInfo.on>:nth-child(5){transition-delay:1.15s}
+.rvInfo.on>:nth-child(6){transition-delay:1.4s}
+.rvAgain{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:var(--s2);padding:0;border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer}
+.rvAgain[hidden]{display:none}
+.rvAgain .ic{width:16px;height:16px}
+@media (hover:hover){.rvAgain:hover{color:var(--ink)}}
 .rvTier{margin:0;font-size:11px;letter-spacing:.24em;color:var(--ink2)}
 .rvTier.R{color:#a8c8ff}.rvTier.SR,.rvTier.EV{color:var(--gold)}
 #rvName{margin:var(--s2) 0 0;font-size:clamp(28px,8vw,38px);font-weight:300;line-height:1.15;letter-spacing:.06em}
@@ -726,6 +731,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
       <p id="rvEn"></p>
       <p id="rvNote"></p>
       <div class="rvActs"><button class="btn primary" id="rvUse">この姿にする</button><button class="btn" id="rvClose">とじる</button></div>
+      <button class="rvAgain" id="rvAgain" hidden><svg class="ic" aria-hidden="true"><use href="#i-comet"/></svg>彗星の演出をもう一度見る</button>
     </div>
   </section>
   <section id="gallery" class="overlay" role="dialog" aria-modal="true" aria-labelledby="galName">
@@ -749,7 +755,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
 (() => {
 'use strict';
 // ===== 00 config: every tunable number of the game lives here =====
-const VERSION = '1.28.0';
+const VERSION = '1.28.1';
 const SKY_PAD = 1.12;
 // The principal sight of each game's sky (FS_HERO draws them in this order). Distances as NASA gives them.
 // rot: how far the object may be turned from game to game (radians); the pillars and the horse keep upright.
@@ -7721,6 +7727,16 @@ class Game {
     if (k.x) this.keepsakeArt();
     this.ui.reveal(this.rv);
   }
+  // the film again, for a look already owned (from its card in the collection)
+  replayLook(id) {
+    const k = SKIN[id];
+    if (!k) return;
+    const v = this.rv = this.newReveal(k, false);
+    v.again = true;
+    this.snd.unlock();
+    if (!v.quiet) this.snd.cometFilm('begin', k.r);
+    this.ui.reveal(v);
+  }
   newReveal(k, view) {
     const quiet = view || this.settings.reduce;
     const fx = new FX(); fx.flashScale = this.fx.flashScale;
@@ -8803,7 +8819,7 @@ class UI {
       'popups', 'toast', 'bigText', 'over', 'overScore', 'overBest', 'overSlot', 'overTop', 'overStats', 'againBtn', 'toTitleBtn', 'observeBtn',
       'observe', 'obsBack', 'obsHint', 'obsLabel', 'obsLead', 'cine', 'cineSkip', 'cineTitle', 'panel', 'panelTitle', 'panelBody', 'gallery', 'galIdx', 'galName', 'galEn', 'galDesc', 'galFacts', 'galTex', 'galPlay',
       'fatal', 'fatalMsg', 'fps', 'probe', 'finger', 'photo', 'photoImg', 'photoHint', 'photoSave', 'photoShare', 'photoBtn', 'heroCap', 'heroLead', 'rankBtn', 'overRank',
-      'cometBtn', 'overComet', 'reveal', 'rvSkip', 'rvInfo', 'rvTier', 'rvName', 'rvEn', 'rvNote', 'rvUse', 'rvClose'];
+      'cometBtn', 'overComet', 'reveal', 'rvSkip', 'rvInfo', 'rvTier', 'rvName', 'rvEn', 'rvNote', 'rvUse', 'rvClose', 'rvAgain'];
     this.e = {}; for (const id of ids) this.e[id] = document.getElementById(id);
     this.popups = new Popups(this.e.popups);
     // evolution route: one cell per level, the black hole last
@@ -8848,6 +8864,7 @@ class UI {
     e.overComet.addEventListener('click', () => { this.g.snd.click(); this.open('coll'); });
     e.rvSkip.addEventListener('click', () => this.g.skipReveal());
     e.rvClose.addEventListener('click', () => { this.g.snd.click(); this.g.endReveal(); });
+    e.rvAgain.addEventListener('click', () => { this.g.snd.click(); if (this.g.rv) this.g.replayLook(this.g.rv.k.id); });
     e.rvUse.addEventListener('click', () => {
       const v = this.g.rv; if (!v) return;
       this.g.snd.click(); COLL.use(v.k.id, true); if (v.k.x) this.g.keepsakeArt(); this.rvUseState(v.k);
@@ -9635,7 +9652,8 @@ class UI {
     const e = this.e, k = rv.k;
     document.body.classList.add('rv');
     e.rvTier.className = 'rvTier ' + k.r;
-    e.rvTier.textContent = CL_TIER_EN[k.r] + (rv.view ? '' : '　新しい姿');
+    e.rvTier.textContent = CL_TIER_EN[k.r] + (rv.view || rv.again ? '' : '　新しい姿');
+    e.rvAgain.hidden = !(rv.view && !this.g.settings.reduce && k.r !== 'EV');
     e.rvName.textContent = k.ja; e.rvEn.textContent = k.en; e.rvNote.innerHTML = JP(k.note);
     e.rvInfo.classList.remove('on');
     e.rvSkip.hidden = !!rv.quiet;
