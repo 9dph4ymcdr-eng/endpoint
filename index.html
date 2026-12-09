@@ -278,6 +278,57 @@ button.rowi:active{transform:none;filter:none;background:rgba(255,255,255,.03)}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .msg{min-height:1.4em;margin:var(--s2) 0;font-size:12px;color:var(--gold2)}
 .devRow{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+/* collection: the title's way in, the result card's gauge, the comet's reveal, the list */
+.tLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 var(--s2);max-width:100%}
+@media (max-width:519px){.tLinks.cm #rankBtn .p{display:none}}   /* with a comet waiting, both stay on one line, clear of the bright horizon */
+.cmBtn{color:var(--gold)}
+.cmBtn[hidden]{display:none}
+.cmLine .bar{display:block;width:100%;height:3px;margin-top:6px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.cmLine .bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(200,171,120,.5),var(--gold))}
+.cmLine.ready .t{color:var(--gold)}
+.cmLine .t>span{display:block;width:100%}
+.cmLine .t b{font-size:15px;font-weight:400;color:var(--ink)}
+#reveal{flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(3,5,8,0) 52%,rgba(3,5,8,.9) 82%)}
+.rvSkip{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:0}
+.rvSkip[hidden]{display:none}
+button.rvSkip:active{transform:none}
+.rvInfo{position:relative;width:min(520px,100%);padding:0 var(--s1) var(--s2);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .8s var(--e-soft),transform .8s var(--e-soft),visibility .8s}
+.rvInfo.on{opacity:1;visibility:visible;transform:none}
+.rvTier{margin:0;font-size:11px;letter-spacing:.24em;color:var(--ink2)}
+.rvTier.R{color:#a8c8ff}.rvTier.SR,.rvTier.EV{color:var(--gold)}
+#rvName{margin:var(--s2) 0 0;font-size:clamp(28px,8vw,38px);font-weight:300;line-height:1.15;letter-spacing:.06em}
+#rvEn{margin:var(--s2) 0 var(--s3);font-size:11px;letter-spacing:.28em;color:var(--ink2)}
+#rvNote{margin:0 0 var(--s4);font-size:15px;line-height:1.7}
+.rvActs{display:flex;gap:var(--s2)}
+.rvActs .btn{flex:1;min-width:0}
+body.rv #title,body.rv #hud,body.rv #over,body.rv #toast{opacity:0;visibility:hidden}
+.clGauge{display:flex;align-items:center;gap:var(--s3)}
+.clGauge .ic{width:22px;height:22px;color:var(--gold)}
+.clGauge b{display:block;font-size:22px;font-weight:300;line-height:1.2}
+.clGauge b small{font-size:13px;color:var(--ink2)}
+.clBar{height:4px;margin:var(--s3) 0;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.clBar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(200,171,120,.5),var(--gold))}
+.clCall{width:100%}
+.clCall:disabled{opacity:.42}
+.clList{list-style:none;margin:var(--s2) 0 0;padding:0}
+.clList li{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:var(--s3);min-height:56px;border-bottom:1px solid var(--line3)}
+.clList li:last-child{border-bottom:0}
+.clList .tx{display:flex;flex-direction:column;gap:2px}
+.clList .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:500}
+.clList .tx small{font-size:11px;color:var(--ink2)}
+.clList .tx small i{font-style:normal;letter-spacing:.12em}
+.clList .tx small i.R{color:#a8c8ff}.clList .tx small i.SR,.clList .tx small i.EV{color:var(--gold)}
+.clList li.no .tx b{color:var(--ink3);letter-spacing:.2em}
+.clList .textBtn{padding:0 var(--s1)}
+.clList [role=switch]{display:flex;align-items:center;min-height:44px;padding:0}
+.clList [role=switch][aria-checked=true] .sw{background:rgba(200,171,120,.32);border-color:rgba(200,171,120,.6)}
+.clList [role=switch][aria-checked=true] .sw::after{transform:translateX(18px);background:var(--gold)}
+.sp.sk{position:relative;width:20px;height:20px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--c1) 0,var(--c2) 62%,#000 100%);box-shadow:inset -2px -3px 5px rgba(0,0,0,.45)}
+.sp.sk.no{background:none;border:1px dashed var(--line2);box-shadow:none}
+.sp.sk.eht{background:radial-gradient(circle,#000 0 30%,var(--c2) 38%,var(--c1) 52%,rgba(120,40,0,.6) 66%,transparent 72%);box-shadow:none}
+.sp.sk.lights{background:radial-gradient(circle at 40% 42%,#ffd37a 0 1px,transparent 1.6px),radial-gradient(circle at 62% 55%,#ffd37a 0 1px,transparent 1.6px),radial-gradient(circle at 48% 66%,#ffcf6a 0 .8px,transparent 1.4px),radial-gradient(circle at 34% 30%,var(--c1) 0,var(--c2) 62%,#000 100%)}
+.sp.sk.aur::after{content:"";position:absolute;left:25%;right:25%;top:-1px;height:6px;border-radius:50%;border:1.5px solid rgba(170,130,255,.95);border-bottom-color:transparent}
+.sp.sk.wreath::after{content:"";position:absolute;inset:-4px -7px;border-radius:50%;border:2px solid #3f8a4e;transform:rotate(-18deg) scaleY(.36)}
 /* ranking: the title's way in, the result card's line, the boards */
 .rkBtn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 var(--s3);max-width:100%;min-height:44px;padding:0 var(--s3);font-size:13px;letter-spacing:.12em;color:var(--ink2);text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .rkBtn:hover{color:var(--ink)}
@@ -463,7 +514,7 @@ body.enter .dockRow{animation:riseIn .8s var(--e-soft) 1s backwards}
 /* the result reads in order: the score, the record, the furthest world, the figures, then what to do next */
 #over.on .card>*{animation:riseIn .6s var(--e-soft) backwards}
 #over.on .card>:nth-child(1){animation-delay:.06s}#over.on .card>:nth-child(2){animation-delay:.1s}#over.on .card>:nth-child(3){animation-delay:.2s}
-#over.on .card>:nth-child(4){animation-delay:.32s}#over.on .card>:nth-child(5){animation-delay:.44s}#over.on .card>:nth-child(6){animation-delay:.58s}#over.on .card>:nth-child(7){animation-delay:.7s}
+#over.on .card>:nth-child(4){animation-delay:.32s}#over.on .card>:nth-child(5){animation-delay:.44s}#over.on .card>:nth-child(6){animation-delay:.58s}#over.on .card>:nth-child(7){animation-delay:.7s}#over.on .card>:nth-child(8){animation-delay:.8s}
 @keyframes fade{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 @media (min-width:700px){
   #nextSlot{width:58px;height:58px}
@@ -554,6 +605,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.6h3.1l1.5-2.4h6.8l1.5 2.4H20v9.8H4z"/><circle cx="12" cy="13.3" r="3.2"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4.5M8.2 8.2 12 4.4l3.8 3.8"/><path d="M6.5 11v8.5h11V11"/></symbol>
+<symbol id="i-comet" viewBox="0 0 24 24"><circle cx="17" cy="7" r="2.7"/><path d="M15 9.1L3.6 20.4M16.4 9.7L9.6 20.8M14.3 7.6L3.2 14.6"/></symbol>
 <symbol id="i-rank" viewBox="0 0 24 24"><path d="M3.5 20h17M5.2 20v-6.2h4.4V20M9.6 20V9.6h4.8V20M14.4 20v-4.6h4.4V20M12 4.2l.8 1.6 1.7.25-1.25 1.2.3 1.7-1.55-.8-1.55.8.3-1.7-1.25-1.2 1.7-.25z"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.7"/><path d="M11.7 12h8.6M17.4 12v3M14.8 12v2.2"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5v10M8.2 10.8 12 14.6l3.8-3.8"/><path d="M5.5 19.5h13"/></symbol>
@@ -577,7 +629,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
     </div>
     <div class="tBottom">
       <p class="meta num" id="titleBest"></p>
-      <button id="rankBtn" class="rkBtn" data-open="rank"><span class="t"><svg class="ic" aria-hidden="true"><use href="#i-rank"/></svg>ランキング</span><span class="p"></span></button>
+      <div class="tLinks"><button id="rankBtn" class="rkBtn" data-open="rank"><span class="t"><svg class="ic" aria-hidden="true"><use href="#i-rank"/></svg>ランキング</span><span class="p"></span></button><button id="cometBtn" class="rkBtn cmBtn" data-open="coll" hidden><span class="t"><svg class="ic" aria-hidden="true"><use href="#i-comet"/></svg>彗星を呼べます</span></button></div>
       <nav class="tNav" aria-label="メニュー"><button data-open="howto">遊び方</button><button data-open="gallery">天体図鑑</button><button data-open="menu">設定</button><button data-open="credits">クレジット</button></nav>
       <p class="fine">天体の模様はブラウザ内で生成した代替テクスチャーです。実データの画像は「設定」から読み込めます。</p>
     </div>
@@ -615,6 +667,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
       <div class="resBody"><div id="overSlot"></div><div><span class="lab">HIGHEST CELESTIAL BODY</span><b id="overTop"></b></div></div>
       <dl id="overStats"></dl>
       <button id="overRank" class="rkLine" hidden></button>
+      <button id="overComet" class="rkLine cmLine" hidden></button>
       <div class="resActs">
         <button id="againBtn" class="btn primary">RETRY</button>
         <button id="observeBtn" class="btn">OBSERVE GALAXY</button>
@@ -645,6 +698,16 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
   <section id="panel" class="overlay" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
     <div class="sheet"><header><button class="icon back" hidden aria-label="戻る"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="panelTitle"></h2><button class="icon close" aria-label="閉じる"><svg class="ic"><use href="#i-close"/></svg></button></header><div id="panelBody"></div></div>
   </section>
+  <section id="reveal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="rvName">
+    <button class="rvSkip" id="rvSkip" aria-label="演出をとばす"></button>
+    <div class="rvInfo" id="rvInfo">
+      <p class="rvTier" id="rvTier"></p>
+      <h2 id="rvName"></h2>
+      <p id="rvEn"></p>
+      <p id="rvNote"></p>
+      <div class="rvActs"><button class="btn primary" id="rvUse">この姿にする</button><button class="btn" id="rvClose">とじる</button></div>
+    </div>
+  </section>
   <section id="gallery" class="overlay" role="dialog" aria-modal="true" aria-labelledby="galName">
     <button class="icon close" aria-label="図鑑を閉じる"><svg class="ic"><use href="#i-close"/></svg></button>
     <button class="icon galNav prev" aria-label="前の天体"><svg class="ic"><use href="#i-back"/></svg></button>
@@ -666,7 +729,7 @@ body.rm #heroCap,body.rm #heroCap.on,body.rm #heroLead,body.rm #heroLead.on{tran
 (() => {
 'use strict';
 // ===== 00 config: every tunable number of the game lives here =====
-const VERSION = '1.26.1';
+const VERSION = '1.27.0';
 const SKY_PAD = 1.12;
 // The principal sight of each game's sky (FS_HERO draws them in this order). Distances as NASA gives them.
 // rot: how far the object may be turned from game to game (radians); the pillars and the horse keep upright.
@@ -831,6 +894,34 @@ const ACHV = [
   ['d100', '100個投入', '1ゲームで100個'], ['d300', '300個投入', '1ゲームで300個'],
   ['star', '恒星の誕生', '太陽をつくる'], ['bh', '事象の地平線', 'ブラックホールを誕生させる'], ['all', '全天体図鑑', '14種類すべてを発見'],
 ];
+
+// The collection: other looks of the same worlds, each from a real observation or event. Only the picture changes;
+// size, motion and points stay. A comet brings one at random (no look twice) for every 1,000,000 points of score;
+// keepsakes (ev) come by playing during their event. r: N normal, R rare, SR super rare, EV keepsake.
+// rp: render parameters replaced; u: look uniforms (recol: colour x brightness and how much, flat: features evened
+// out, aur: aurora colour and strength, night: Earth's night side everywhere, eht: the EHT picture);
+// x: the Christmas program this look needs once the season is over; sw: the two colours of its small sphere.
+const SKIN_COST = 1000000;
+const SKIN_ODDS = { N: 60, R: 30, SR: 10 };
+const SKINS = [
+  { id: 'moon-eclipse', lv: 2, r: 'N', ja: '皆既月食の月', en: 'TOTAL LUNAR ECLIPSE', note: '地球の影に入って、|赤銅色に|染まった月。|地球の大気を|通り抜けた|夕焼けの光だけが|届いています。',
+    rp: { atmo: [0.85, 0.22, 0.1, 0.45] }, u: { recol: [0.98, 0.22, 0.12, 1], flat: 0.1 }, sw: ['#c8643a', '#4a1408'] },
+  { id: 'mars-dust', lv: 4, r: 'N', ja: '砂嵐の火星', en: 'GLOBAL DUST STORM', note: '数年に一度、|砂嵐が|惑星全体を|包みこみます。|2018年の嵐では、|探査車|オポチュニティが|太陽の光を|失いました。',
+    rp: { atmo: [0.98, 0.64, 0.38, 0.95], halo: { col: [1.0, 0.66, 0.42], thick: 0.045, day: 0.95, night: 0.0 } }, u: { recol: [1.55, 0.86, 0.48, 0.85], flat: 0.62 }, sw: ['#e2a066', '#8a4a22'] },
+  { id: 'neptune-true', lv: 7, r: 'N', ja: '本当の色の海王星', en: 'NEPTUNE IN TRUE COLOUR', note: 'ボイジャーの写真は|色を強めていました。|2024年の再解析で、|実は天王星に近い|淡い青緑だと|分かりました。',
+    rp: { haze: [0.66, 0.86, 0.96, 0.42], halo: { col: [0.6, 0.84, 0.98], thick: 0.03, day: 0.9, night: 0.0 } }, u: { recol: [0.62, 1.38, 1.85, 1], flat: 0.1 }, sw: ['#a8d4e2', '#3e7c96'] },
+  { id: 'earth-night', lv: 6, r: 'R', ja: '夜の地球', en: 'EARTH AT NIGHT', note: '宇宙から見た、|街の灯り。|人の暮らしが、|大陸の形を|光で描いています。',
+    rp: { halo: { col: [0.3, 0.55, 1.0], thick: 0.034, day: 0.22, night: 0.06 } }, u: { night: 1 }, sw: ['#3a4a6a', '#05070c'], cls: 'lights' },
+  { id: 'jupiter-aurora', lv: 10, r: 'R', ja: 'オーロラの木星', en: 'JUPITER’S AURORAE', note: '両極に輝く、|地球よりも|大きなオーロラ。|ハッブル宇宙望遠鏡が|紫外線で|とらえました。',
+    u: { aur: [0.42, 0.3, 1.0, 1.9] }, sw: ['#d8c2a4', '#7a5a3c'], cls: 'aur' },
+  { id: 'bh-eht', lv: 14, r: 'SR', ja: 'EHTのブラックホール', en: 'M87* · EVENT HORIZON TELESCOPE', note: '地球規模の|電波望遠鏡で、|人類が初めて撮った|ブラックホールの姿|（2019年公開、|M87の中心）。',
+    u: { eht: 1 }, sw: ['#ffb24a', '#2a0800'], cls: 'eht' },
+  // keepsakes
+  { id: 'xmas26-sun', lv: 11, r: 'EV', ev: 'xmas2026', ja: 'サンタの太陽', en: 'CHRISTMAS 2026', note: 'クリスマス 2026 の記念。', x: 'star', sw: ['#ffd27a', '#c22a1a'] },
+  { id: 'xmas26-ast', lv: 1, r: 'EV', ev: 'xmas2026', ja: '松ぼっくりの小惑星', en: 'CHRISTMAS 2026', note: 'クリスマス 2026 の記念。', x: 'ast', sw: ['#a8784a', '#3c2210'] },
+  { id: 'xmas26-ring', lv: 9, r: 'EV', ev: 'xmas2026', ja: 'リースの土星', en: 'CHRISTMAS 2026', note: 'クリスマス 2026 の記念。', x: 'saturn', sw: ['#e6d2a0', '#2e6a3a'], cls: 'wreath' },
+];
+const SKIN = Object.fromEntries(SKINS.map((s) => [s.id, s]));
 
 const PHYS = {
   limitR: 1.0,        // game-over line
@@ -2761,6 +2852,12 @@ vec3 secondLight(vec3 P, vec3 nb, vec3 n){
   float c = max(dot(nb, L2), 0.0) * smoothstep(-0.05, 0.15, dot(n, L2));
   return uL2Col * c * uL2.w / (1.0 + dd * dd * 3.0);
 }
+// a look from the collection: the surface's brightness, evened out by fl, carried in another colour (rc.w = how much)
+vec3 recolor(vec3 c, vec4 rc, float fl){
+  if (rc.w <= 0.0) return c;
+  float m = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  return mix(c, mix(m, 0.16, fl) * rc.rgb, rc.w);
+}
 `;
 
 const FS_ROCKY = BODY_PRE + `
@@ -2772,6 +2869,8 @@ uniform float uLunar;
 uniform vec3 uTint;
 uniform vec4 uAtmo;
 uniform float uTexW;
+uniform vec4 uRecol;
+uniform float uFlat;
 #ifdef ASTEROID
 vec3 AC0; vec3 AC1; vec3 AC2; vec3 AR;
 float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
@@ -2897,7 +2996,7 @@ void main(){
   float ls = 2.0 * ci / (ci + ce + 0.05);
   float diff = mix(ci, ls * 0.55, uLunar) * smoothstep(-0.1, 0.12, cg);
   vec2 oc = occlusion(P, n, L, length(uLightPos - P));
-  vec3 albL = srgb2lin(alb.rgb) * uTint * tint;
+  vec3 albL = recolor(srgb2lin(alb.rgb) * uTint * tint, uRecol, uFlat);
   vec3 col = albL * uLightCol * diff * oc.x;
   col += albL * secondLight(P, nb, n);
   col += albL * uAmb * (0.55 + 0.45 * ce);
@@ -2922,6 +3021,7 @@ uniform float uSlopeK;
 uniform float uBump;
 uniform float uCloudRot;
 uniform int uHasNight;
+uniform float uNightK;   // the night look: only starlight on the ground, every city lit
 void main(){
   mat3 F = bodyFrame(vC.z, vC.w);
   float spin = vA.w;
@@ -2953,7 +3053,7 @@ void main(){
   float mu = dot(n, L);
   vec2 oc = occlusion(P, n, L, length(uLightPos - P));
   vec3 sunT = mix(vec3(1.0, 0.42, 0.18), vec3(1.0), smoothstep(-0.02, 0.3, mu));
-  float dayF = smoothstep(-0.1, 0.06, mu) * oc.x;
+  float dayF = smoothstep(-0.1, 0.06, mu) * oc.x * (1.0 - 0.95 * uNightK);
   vec3 sun = uLightCol * sunT * dayF;
   vec3 surf = albL * max(dot(nb, L), 0.0) * sun;
   vec3 H = normalize(L + V);
@@ -2969,8 +3069,8 @@ void main(){
   cloudCol *= 1.0 - 0.38 * clamp((cls - cl) * 2.0, 0.0, 1.0);
   cl = smoothstep(0.04, 0.9, cl);
   vec3 col = mix(surf, cloudCol, cl * 0.93);
-  float night = max(smoothstep(0.06, -0.16, mu), (1.0 - oc.x) * smoothstep(-0.1, 0.2, mu));
-  vec3 city = uHasNight == 1 ? srgb2lin(nightTex) * 1.6 : vec3(1.0, 0.70, 0.36) * aux.b * aux.b * 2.4;
+  float night = max(max(smoothstep(0.06, -0.16, mu), (1.0 - oc.x) * smoothstep(-0.1, 0.2, mu)), uNightK);
+  vec3 city = uHasNight == 1 ? srgb2lin(nightTex) * 1.6 * (1.0 + 1.4 * uNightK) : vec3(1.0, 0.70, 0.36) * pow(aux.b, 2.0 - 0.7 * uNightK) * (2.4 + 6.0 * uNightK);
   col += city * night * (1.0 - cl * 0.85);
   // aurorae: auroral ovals around the magnetic poles glow green (red at the top) on the night side
   {
@@ -2980,15 +3080,18 @@ void main(){
     float oval = exp(-pow((colat - 0.36) / 0.05, 2.0));
     float lonm = atan(d.z, d.x);
     float curt = 0.45 + 0.55 * (gnoise(vec3(lonm * 6.0, uTime * 0.35, cm > 0.0 ? 1.0 : 7.0)) * 0.5 + 0.5);
-    float aur = oval * curt * smoothstep(0.05, -0.12, mu);
+    float aur = oval * curt * max(smoothstep(0.05, -0.12, mu), uNightK * 0.3);
     col += mix(vec3(0.2, 1.0, 0.5), vec3(0.9, 0.28, 0.5), smoothstep(0.36, 0.3, colat) * 0.35) * aur * 0.32;
   }
-  col += albL * uAmb * 0.45 + vec3(0.8, 0.85, 0.9) * cl * uAmb * 0.25;
+  col += (albL * uAmb * 0.45 + vec3(0.8, 0.85, 0.9) * cl * uAmb * 0.25) * (1.0 - 0.6 * uNightK);
+  // the night look: clouds faintly lit by the Moon, and the thin airglow line along the edge
+  col += vec3(0.55, 0.62, 0.8) * cl * 0.02 * uNightK;
   col += albL * secondLight(P, nb, n);
   float ce = max(n.z, 0.0);
   float air = 1.0 / (ce * 0.85 + 0.15);
   float scat = 1.0 - exp(-0.10 * air);
-  col = col * (1.0 - scat * 0.3) + vec3(0.18, 0.42, 1.0) * scat * smoothstep(-0.25, 0.35, mu) * 0.6 * uLightCol * oc.x;
+  col = col * (1.0 - scat * 0.3) + vec3(0.18, 0.42, 1.0) * scat * smoothstep(-0.25, 0.35, mu) * 0.6 * uLightCol * oc.x * (1.0 - 0.9 * uNightK);
+  col += vec3(0.25, 0.7, 0.55) * pow(1.0 - ce, 9.0) * 0.06 * uNightK;
   col *= mix(1.0, oc.y, 0.8);
   col += vec3(1.0, 0.92, 0.8) * max(vB.y, 0.0) * (0.09 + 0.95 * pow(1.0 - ce, 1.7));
   col += vec3(1.0, 0.3, 0.26) * max(-vB.y, 0.0) * (0.06 + 1.1 * pow(1.0 - ce, 2.2));
@@ -3005,6 +3108,9 @@ uniform vec4 uFlow;
 uniform float uLimb;
 uniform vec4 uHaze;
 uniform vec3 uTint;
+uniform vec4 uRecol;
+uniform float uFlat;
+uniform vec4 uAur;   // a look: aurorae round both magnetic poles, colour and strength
 void main(){
   mat3 F = bodyFrame(vC.z, vC.w);
   float spin = vA.w;
@@ -3034,7 +3140,7 @@ void main(){
   float ce = max(n.z, 0.03);
   float minn = pow(ci, uLimb) * pow(ce, uLimb - 1.0);
   vec2 oc = occlusion(P, n, L, length(uLightPos - P));
-  vec3 albL = srgb2lin(cc.rgb) * uTint;
+  vec3 albL = recolor(srgb2lin(cc.rgb) * uTint, uRecol, uFlat);
   vec3 col = albL * uLightCol * minn * smoothstep(-0.05, 0.1, cg) * oc.x;
 #ifdef RINGED
   vec3 N = F[1];
@@ -3057,6 +3163,24 @@ void main(){
   col += albL * uAmb * (0.5 + 0.5 * ce);
   col += albL * secondLight(P, n, n);
   col *= mix(1.0, oc.y, 0.8);
+  if (uAur.w > 0.0){
+    // the main oval sits about 16 degrees from each magnetic pole, which leans 10 degrees off the spin axis;
+    // the light is the same by day and by night (ultraviolet), brightest where the curtains are seen edge-on
+    for (int k = 0; k < 2; k++){
+      float sg = k == 0 ? 1.0 : -1.0;
+      vec3 pole = normalize(vec3(0.17 * sg, sg, 0.06));
+      float cm = dot(d, pole);
+      float colat = acos(clamp(cm, -1.0, 1.0));
+      vec3 ax = normalize(cross(pole, vec3(0.0, 0.0, 1.0)));
+      float lon = atan(dot(d, cross(pole, ax)), dot(d, ax));
+      float rr = 0.33 + 0.04 * sin(lon * 2.0 + 0.8 * sg) + 0.02 * sin(lon * 5.0 + uTime * 0.07);
+      float oval = exp(-pow((colat - rr) / 0.05, 2.0)) + 0.35 * exp(-pow((colat - rr - 0.09) / 0.08, 2.0));
+      float inner = 0.5 * exp(-pow(colat / 0.24, 2.0)) * (0.55 + 0.45 * gnoise(vec3(d * 9.0 + uTime * 0.05)));
+      float curt = 0.55 + 0.45 * (gnoise(vec3(lon * 4.0, uTime * 0.22, sg * 3.0)) * 0.5 + 0.5);
+      float dots = smoothstep(0.035, 0.0, abs(colat - rr * 0.82)) * smoothstep(0.9, 1.0, sin(lon * 3.0 + 1.1 * sg)) * 0.8;
+      col += uAur.rgb * (oval * curt + inner + dots) * uAur.w * (0.55 + 1.1 * pow(1.0 - ce, 1.6));
+    }
+  }
   col += vec3(1.0, 0.92, 0.8) * max(vB.y, 0.0) * (0.09 + 0.95 * pow(1.0 - ce, 1.7));
   col += vec3(1.0, 0.3, 0.26) * max(-vB.y, 0.0) * (0.06 + 1.1 * pow(1.0 - ce, 2.2));
   float a = alpha * vB.z;
@@ -3698,7 +3822,9 @@ uniform float uDbg;
 uniform int uSteps;
 uniform vec2 uReveal;  // the film's reveal: angular reach (0..1 = all the way round), radial fill (0..1)
 uniform float uHaze;   // thin glowing gas above and below the disk plane
+uniform float uEht;    // a look: as the Event Horizon Telescope saw M87* (its "afmhot" colours, the ring blurred)
 out vec4 outColor;
+vec3 afmhot(float x){ x = clamp(x, 0.0, 1.0); return pow(vec3(clamp(2.0 * x, 0.0, 1.0), clamp(2.0 * x - 0.5, 0.0, 1.0), clamp(2.0 * x - 1.0, 0.0, 1.0)), vec3(2.2)); }
 vec2 w2uv(vec2 w){ return (w * uView.xy + uView.zw) * 0.5 + 0.5; }
 // the reveal starts as one fine golden thread at r = 4.3 that runs round the hole, then widens into the whole disk
 float revealMask(float phi, float rr){
@@ -3742,6 +3868,7 @@ vec4 disk(vec3 X, float rr, vec3 dir){
   vec3 c = blackbody(max(T, 900.0)) * pow(g, 2.4) * prof * tex * 1.15;
   float edge = smoothstep(DIN, DIN * 1.1, rr) * smoothstep(DOUT, DOUT * 0.65, rr);
   float rv = revealMask(phi, rr);
+  if (uEht > 0.0) c = mix(c, afmhot(pow(dot(c, vec3(0.3, 0.55, 0.15)) * 0.55, 0.6)) * exp(-pow(max(rr - DIN * 1.25, 0.0) / 0.85, 2.0)) * 1.1, uEht);
   return vec4(c * edge * rv, clamp(0.94 * edge * tex * min(rv, 1.0), 0.0, 0.97));
 }
 void main(){
@@ -3779,7 +3906,7 @@ void main(){
       float rh = length(pos.xz);
       if (rh > DIN * 0.9 && rh < DOUT * 1.35){
         float hz = exp(-abs(pos.y) / (0.09 * rh)) * smoothstep(DOUT * 1.35, DOUT * 0.6, rh) * smoothstep(DIN * 0.9, DIN * 1.4, rh);
-        col += trans * vec3(1.0, 0.6, 0.28) * hz * dt * 0.04 * uHaze * revealMask(atan(pos.z, pos.x), rh) * pow(DIN / rh, 1.2);
+        col += trans * vec3(1.0, 0.6, 0.28) * hz * dt * 0.04 * uHaze * (1.0 - 0.9 * uEht) * revealMask(atan(pos.z, pos.x), rh) * pow(DIN / rh, 1.2);
       }
     }
     if (p0.y * pos.y < 0.0){
@@ -3802,6 +3929,14 @@ void main(){
     bg = sceneAt(uBH + (o + dsc * uDbg) * uRs);
   }
   vec3 lensed = col * uDisk + trans * bg;
+  if (uEht > 0.0){
+    // the telescope's picture: a soft ring round the shadow (about 2.6 of these units across the middle), brighter
+    // on the south side, the sharp disk light smeared into it
+    float ph = atan(o.y, o.x);
+    float ring = exp(-pow((rho - 2.75) / 0.95, 2.0)) * (1.0 + 0.62 * cos(ph + 1.75)) * (0.9 + 0.1 * sin(ph * 3.0 + uTime * 0.2));
+    vec3 glow = afmhot(ring * 0.58 + 0.04) * 1.1 * uDisk * smoothstep(0.0, 0.4, uReveal.y);
+    lensed = mix(lensed, lensed * 0.35 + glow, uEht * smoothstep(9.0, 4.5, rho));
+  }
   outColor = vec4(mix(direct, lensed, uStrength), 1.0);
 }`;
 
@@ -4035,6 +4170,7 @@ uniform vec4 uView;
 uniform float uTime;
 uniform vec4 uCo[3];   // comet: x, y, radius, brightness
 uniform vec4 uCoT[3];  // ion-tail angle, dust-tail angle, tail length, seed
+uniform vec4 uCoK[3];  // ion strength, dust strength, warmth of the dust (0 white, 1 gold), whiteness of the ion tail
 uniform int uNC;
 uniform vec4 uNv[3];   // remnant: x, y, age (s), reach
 uniform vec4 uNvS[3];  // seed
@@ -4049,7 +4185,9 @@ void main(){
   vec3 col = vec3(0.0);
   for (int i = 0; i < 3; i++){
     if (i >= uNC) break;
-    vec4 C = uCo[i], T = uCoT[i];
+    vec4 C = uCo[i], T = uCoT[i], K = uCoK[i];
+    vec3 ionC = mix(vec3(0.36, 0.58, 1.0), vec3(0.86, 0.9, 1.0), K.w);
+    vec3 dustC = mix(vec3(0.94, 0.95, 1.0), vec3(1.0, 0.76, 0.4), K.z);
     vec2 q = p - C.xy;
     float reach = T.z * 4.2 + C.z * 8.0, qd = length(q);
     if (qd > reach) continue;
@@ -4061,7 +4199,7 @@ void main(){
       float w1 = C.z * 0.5 + s1 * 0.075;
       float str = 0.45 + 1.1 * pow(vn(vec2(t1 / (C.z * 0.32 + s1 * 0.03) + T.w * 9.0, s1 / T.z * 5.0 - uTime * 1.8)), 2.2);
       float ion = exp(-t1 * t1 / (w1 * w1)) * exp(-s1 / T.z) * smoothstep(0.0, C.z * 1.4, s1);
-      col += vec3(0.36, 0.58, 1.0) * ion * str * 0.82 * C.w * edge;
+      col += ionC * ion * str * 0.82 * C.w * edge * K.x;
     }
     // dust tail: broader, warmer and smoother, curving away along the path behind
     vec2 a2 = vec2(cos(T.y), sin(T.y)), n2 = vec2(-a2.y, a2.x);
@@ -4072,7 +4210,7 @@ void main(){
       float w2 = C.z * 0.7 + s2 * 0.24;
       float dn = 0.7 + 0.55 * fbm(vec2(s2 / T.z * 3.0 - uTime * 0.35, tt / (C.z * 2.5) + T.w * 4.0));
       float dust = exp(-tt * tt / (w2 * w2)) * exp(-s2 / (T.z * 0.62)) * smoothstep(0.0, C.z * 1.8, s2);
-      col += vec3(1.0, 0.87, 0.68) * dust * dn * 0.4 * C.w * edge;
+      col += dustC * dust * dn * 0.4 * C.w * edge * K.y;
     }
     // the coma's wide, faint glow
     col += vec3(0.55, 0.74, 1.0) * exp(-dot(q, q) / (C.z * C.z * 10.0)) * 0.3 * C.w;
@@ -4842,7 +4980,9 @@ class Renderer {
     this.autoDpr = 2;   // automatic quality starts here; the main loop moves it to what the device can hold
     this.W = 1; this.H = 1; this.cssW = 1; this.cssH = 1; this.dpr = 1;
     this.inst = new Float32Array(12 * 256);
-    this.xmas = null;   // Christmas pictures: decoded once the studio mark has gone (xmasArt, XMAS only)
+    this.xmas = null;   // Christmas pictures: decoded once the studio mark has gone (xmasArt: in the season, or for a keepsake)
+    this.looks = {};    // the collection: level -> look (SKINS), from the frame's state
+    this.lookRP = {};   // render parameters with a look's changes, by look id
     this.part = new Float32Array(12 * 2048);
     this.time = 0;
   }
@@ -4855,9 +4995,26 @@ class Renderer {
       ['saturn', VS_BODY, def(FS_GAS, XMAS ? ['RINGED', 'XMAS'] : ['RINGED'])], ['atmo', VS_BODY, FS_HALO_ATMO], ['ring', VS_BODY, XMAS ? def(FS_RING, ['XMAS']) : FS_RING], ['bh', VS_FULL, FS_BH],
       ['comet', VS_BODY, FS_COMET], ['spx', VS_FULL, FS_SPX], ['lens', VS_FULL, FS_LENS]].concat(XMAS ? [['sleigh', VS_SLEIGH, FS_SLEIGH]] : []);
   }
+  // After the season a keepsake needs the Christmas build of its programs: compiled the first time it is drawn
+  // (or ahead, from the loading job, when the player has one chosen). In the season the main programs are those.
+  progX(name) {
+    if (XMAS) return this.P[name];
+    const k = name + '-x';
+    if (!this.P[k]) {
+      const def = (fs, d) => fs.replace('#version 300 es\n', '#version 300 es\n' + d.map((x) => '#define ' + x + '\n').join(''));
+      const src = { star: def(FS_STAR, ['XMAS']), ast: def(FS_ROCKY, ['ASTEROID', 'XMAS']), saturn: def(FS_GAS, ['RINGED', 'XMAS']), ring: def(FS_RING, ['XMAS']) }[name];
+      this.P[k] = new Prog(this.gl, VS_BODY, src, k);
+    }
+    return this.P[k];
+  }
+  lookRp(lv, lk) {
+    if (!lk || !lk.rp) return RP[lv];
+    return this.lookRP[lk.id] || (this.lookRP[lk.id] = Object.assign({}, RP[lv], lk.rp));
+  }
   // compile one program per call so the loading screen keeps moving
   *compileJob() {
     for (const [name, vs, fs] of this.programList()) { this.P[name] = new Prog(this.gl, vs, fs, name); yield 1; }
+    for (const n of this.keepsakeProgs || []) { this.progX(n); yield 1; }
     this.ready = true;
   }
   init() {
@@ -4985,7 +5142,8 @@ class Renderer {
     gl.bindVertexArray(this.vao);
     for (const g of groups) {
       if (!g.count) continue;
-      const rp = RP[g.lv]; if (!rp || rp.prog === 'none') continue;
+      const lk = this.looks[g.lv] || null, lu = (lk && lk.u) || {}, kx = !XMAS && lk && lk.x;
+      const rp = this.lookRp(g.lv, lk); if (!rp || rp.prog === 'none') continue;
       if (rp.prog === 'comet') {
         if (pass === 'opaque') continue;
         this.bindInst(g.start); this.dim = g.intenMul == null ? 1 : g.intenMul;
@@ -4998,24 +5156,26 @@ class Renderer {
       if (pass === 'opaque') {
         let p;
         if (rp.prog === 'ast' || rp.prog === 'rocky') {
-          p = this.common(this.P[rp.prog], view, light, rp.prog === 'ast' ? 1.06 : 1.03, time, px);
+          p = this.common(kx === 'ast' ? this.progX('ast') : this.P[rp.prog], view, light, rp.prog === 'ast' ? 1.06 : 1.03, time, px);
+          p.v4('uRecol', lu.recol || Z4).f1('uFlat', lu.flat || 0);
           const bump = F.rockyBump[rp.alb] === 0 ? 0 : rp.bump;
           p.t('uAlb', 0, T[rp.alb + '.alb']).t('uAux', 1, T[rp.alb + '.aux']).f1('uSlopeK', 1 / 16).f1('uBump', bump).f1('uLunar', rp.lunar)
             .v3('uTint', rp.tint || [1, 1, 1]).v4('uAtmo', rp.atmo || [0, 0, 0, 0]).f1('uTexW', (T[rp.alb + '.alb'] || {}).w || 512);
         } else if (rp.prog === 'earth') {
           p = this.common(this.P.earth, view, light, 1.03, time, px);
           p.t('uDay', 0, T['earth.day']).t('uAux', 1, T['earth.aux']).t('uCloud', 2, T['earth.clouds']).t('uNight', 3, T['earth.night'] || this.tex.black)
-            .f1('uSlopeK', 1 / 16).f1('uBump', 0.03 * F.earthBump).f1('uCloudRot', time * 0.012).i1('uHasNight', F.hasNight);
+            .f1('uSlopeK', 1 / 16).f1('uBump', 0.03 * F.earthBump).f1('uCloudRot', time * 0.012).i1('uHasNight', F.hasNight).f1('uNightK', lu.night || 0);
         } else if (rp.prog === 'gas' || rp.prog === 'saturn') {
-          p = this.common(this.P[rp.prog], view, light, 1.03, time, px);
+          p = this.common(kx === 'saturn' ? this.progX('saturn') : this.P[rp.prog], view, light, 1.03, time, px);
+          p.v4('uRecol', lu.recol || Z4).f1('uFlat', lu.flat || 0).v4('uAur', lu.aur || Z4);
           p.t('uAlb', 0, T[rp.alb + '.alb']).t('uRingTex', 1, T.ring).f2('uRingR', F.ringImported ? 1.24 : 1.11, F.ringImported ? 1.03 : 1.24)
             .v4('uFlow', rp.flow).f1('uLimb', rp.limb).v4('uHaze', rp.haze).v3('uTint', rp.tint || [1, 1, 1]);
         } else if (rp.prog === 'star') {
-          p = this.common(this.P.star, view, light, 1.03, time, px);
+          p = this.common(kx === 'star' ? this.progX('star') : this.P.star, view, light, 1.03, time, px);
           const useImg = g.lv === 11 && F.sunImported;
           p.t('uGran', 0, useImg ? T['sun.img'] : T.gran).t('uAct', 1, g.lv === 11 ? T['sun.act'] : T['giant.act']).v3('uC0', rp.c0).v3('uC1', rp.c1)
             .f4('uStar', rp.type, rp.inten * (g.intenMul || 1), rp.spots, rp.pulse);
-          if (XMAS) { const st = g.lv === 11 && this.xmas && this.xmas.sun; p.f1('uSanta', st ? 1 : 0); if (st) p.t('uSantaTex', 3, st); }
+          if (XMAS || kx === 'star') { const st = g.lv === 11 && this.xmas && this.xmas.sun; p.f1('uSanta', st ? 1 : 0); if (st) p.t('uSantaTex', 3, st); }
         }
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, g.count);
       } else {
@@ -5031,8 +5191,9 @@ class Renderer {
           p.t('uRingTex', 0, T.uring).f2('uRingR', 1.6, 0.45).f1('uRingW', 512).v4('uMask', M.data).i1('uNMask', M.n).f1('uWreath', 0);
           gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, g.count);
         } else if (rp.ring === true) {
-          const p = this.common(this.P.ring, view, light, 2.4, time, px);
-          p.t('uRingTex', 0, T.ring).f2('uRingR', F.ringImported ? 1.24 : 1.11, F.ringImported ? 1.03 : 1.24).f1('uRingW', (T.ring && T.ring.w) || 1024).v4('uMask', M.data).i1('uNMask', M.n).f1('uWreath', XMAS ? 1 : 0);
+          const wreath = XMAS || kx === 'saturn';
+          const p = this.common(kx === 'saturn' ? this.progX('ring') : this.P.ring, view, light, 2.4, time, px);
+          p.t('uRingTex', 0, T.ring).f2('uRingR', F.ringImported ? 1.24 : 1.11, F.ringImported ? 1.03 : 1.24).f1('uRingW', (T.ring && T.ring.w) || 1024).v4('uMask', M.data).i1('uNMask', M.n).f1('uWreath', wreath ? 1 : 0);
           gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, g.count);
         }
         if (rp.prog === 'star') {
@@ -5045,8 +5206,8 @@ class Renderer {
     }
   }
   // Christmas: the two pictures, decoded as soon as the renderer starts (the Sun keeps its own look until then)
-  xmasArt() {
-    if (!XMAS || this.xmas) return;
+  xmasArt(keepsake) {
+    if ((!XMAS && !keepsake) || this.xmas) return;
     this.xmas = { sleigh: null, sun: null };
     xmasTexture(this.gl, XMAS_ART.sleigh, true, (t) => { this.xmas.sleigh = t; });
     xmasTexture(this.gl, XMAS_ART.sun, false, (t) => { this.xmas.sun = t; });
@@ -5066,7 +5227,7 @@ class Renderer {
     gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbB);
     this.P.bh.use().t('uScene', 0, this.fbA.tex).t('uDiskTex', 1, T.disk).v4('uView', v).f2('uBH', 9, 9).f1('uRs', 0.01).f1('uStrength', 1).f1('uDisk', 1).f1('uTime', 0)
-      .f1('uIncl', 1.3).f1('uTwist', 0).f1('uMarchR', 12.0).f1('uFadeR', 20.0).f1('uDbg', 14.0).i1('uSteps', 4).f2('uReveal', 1, 1).f1('uHaze', 1);
+      .f1('uIncl', 1.3).f1('uTwist', 0).f1('uMarchR', 12.0).f1('uFadeR', 20.0).f1('uDbg', 14.0).i1('uSteps', 4).f2('uReveal', 1, 1).f1('uHaze', 1).f1('uEht', 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     this.P.lens.use().t('uScene', 0, this.fbA.tex).v4('uLens', new Float32Array(24)).i1('uNL', 0).f2('uAspect', 1, 1).f1('uTime', 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -5077,14 +5238,15 @@ class Renderer {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
   drawSpx(X, v, rt) {
-    const gl = this.gl, c = this._spxC || (this._spxC = { a: new Float32Array(12), b: new Float32Array(12), n: new Float32Array(12), s: new Float32Array(12) });
+    const gl = this.gl, c = this._spxC || (this._spxC = { a: new Float32Array(12), b: new Float32Array(12), k: new Float32Array(12), n: new Float32Array(12), s: new Float32Array(12) });
     const nc = Math.min(3, X.comets.length), nn = Math.min(3, X.novas.length);
     if (!nc && !nn) return;
-    for (let i = 0; i < nc; i++) { const q = X.comets[i]; c.a.set([q[0], q[1], q[2], q[3]], i * 4); c.b.set([q[4], q[5], q[6], q[7]], i * 4); }
+    // [8..11]: the tails' make (ion strength, dust strength, warmth of the dust, whiteness of the ion tail)
+    for (let i = 0; i < nc; i++) { const q = X.comets[i]; c.a.set([q[0], q[1], q[2], q[3]], i * 4); c.b.set([q[4], q[5], q[6], q[7]], i * 4); c.k.set(q.length > 8 ? [q[8], q[9], q[10], q[11]] : [1, 1, 0.55, 0], i * 4); }
     for (let i = 0; i < nn; i++) { const q = X.novas[i]; c.n.set([q[0], q[1], q[2], q[3]], i * 4); c.s.set([q[4] == null ? 0.3 + i * 0.27 : q[4], 0, 0, 0], i * 4); }
     gl.disable(gl.DEPTH_TEST);
     gl.bindVertexArray(this.emptyVao);
-    this.P.spx.use().v4('uView', v).f1('uTime', rt).v4('uCo', c.a).v4('uCoT', c.b).i1('uNC', nc).v4('uNv', c.n).v4('uNvS', c.s).i1('uNN', nn);
+    this.P.spx.use().v4('uView', v).f1('uTime', rt).v4('uCo', c.a).v4('uCoT', c.b).v4('uCoK', c.k).i1('uNC', nc).v4('uNv', c.n).v4('uNvS', c.s).i1('uNN', nn);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   // layers: [{bodies:[...], view:{cx,cy,scale,sx,sy}, light}]
@@ -5093,6 +5255,7 @@ class Renderer {
     const gl = this.gl, T = this.tex.t;
     const W = this.W, H = this.H;
     this.time = S.time;
+    this.looks = S.looks || {};
     // pack all bodies of all layers
     let total = 0; for (const L of S.layers) total += L.bodies.length;
     if (this.inst.length < total * 12) this.inst = new Float32Array(total * 12 * 2);
@@ -5228,7 +5391,7 @@ class Renderer {
       this.P.bh.use().t('uScene', 0, src.tex).t('uDiskTex', 1, T.disk).v4('uView', this.viewFor(L.view))
         .f2('uBH', B.x, B.y).f1('uRs', B.rs).f1('uStrength', B.strength).f1('uDisk', B.disk).f1('uTime', S.time)
         .f1('uIncl', B.incl).f1('uTwist', B.twist).f1('uMarchR', 12.0).f1('uFadeR', B.fadeR || 20.0).f1('uDbg', B.dbg || 14.0).i1('uSteps', this.bhSteps)
-        .f2('uReveal', B.reveal ? B.reveal[0] : 1, B.reveal ? B.reveal[1] : 1).f1('uHaze', B.haze == null ? 1 : B.haze);
+        .f2('uReveal', B.reveal ? B.reveal[0] : 1, B.reveal ? B.reveal[1] : 1).f1('uHaze', B.haze == null ? 1 : B.haze).f1('uEht', B.eht || 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       src = dst;
     }
@@ -5997,6 +6160,23 @@ class Sound {
     this.tone(this.pitch(lv, 0), t + 0.04, 1.6, 0.03, 'triangle', 0.8);
     this.tone(this.pitch(lv, 0) * 1.5, t + 0.1, 1.3, 0.014, 'sine', 0.85);
   }
+  // ---------- the collection ----------
+  // the comet that brings a look: a breath of air that swells as it nears the middle and passes; more shimmer
+  // for a rarer one
+  cometCall(r) {
+    if (!this.ok()) return; const t = this.ctx.currentTime + 0.02;
+    this.sweepNoise(t, 1.7, 700, 5200, 0.016, 1.6, 0.85);
+    this.sweepNoise(t + 1.6, 1.9, 5200, 900, 0.011, 1.6, 0.9);
+    this.glide(523.25, 1046.5, t + 0.7, 1.1, 0.007, 'sine', 0.9);
+    if (r !== 'N') [1567.98, 2093, 2637.02].forEach((f, i) => this.tone(f, t + 1.25 + i * 0.09, 0.9, 0.006, 'sine', 0.95));
+  }
+  // the look appears: three bells, four for a rare one, six over a low note for a super rare one
+  lookReveal(r) {
+    if (!this.ok()) return; const t = this.ctx.currentTime + 0.02;
+    const notes = r === 'SR' ? [523.25, 659.26, 783.99, 1046.5, 1318.51, 1567.98] : r === 'R' ? [587.33, 739.99, 880, 1174.66] : [659.26, 880, 1318.51];
+    notes.forEach((f, i) => this.bell(t + i * 0.11, f, r === 'SR' ? 0.03 : 0.024, i % 2 ? 0.25 : -0.25));
+    if (r === 'SR') this.tone(130.81, t, 3.0, 0.03, 'triangle', 0.85);
+  }
   // ---------- special bodies ----------
   glide(f0, f1, t, dur, vol, type = 'sine', wet = 0.5, pan = 0) {
     const c = this.ctx, o = c.createOscillator(), g = c.createGain();
@@ -6260,6 +6440,8 @@ const REDUCED = (() => { try { return matchMedia('(prefers-reduced-motion: reduc
 const TRANSFER_SETTINGS = ['music', 'sound', 'shake', 'haptics', 'reduce', 'flash', 'cine'];
 const HUD_LIGHT = { pos: [-2000, 1600, 2600], col: [1.32, 1.28, 1.22], amb: 0.07, l2: null };
 const GAL_LIGHT = { pos: [-3000, 1150, 1900], col: [1.55, 1.5, 1.42], amb: 0.02, l2: null };
+// the comet that brings a look: the whole flight, and when it turns round the middle (the look appears just after)
+const RV = { fly: 3.6, turn: 1.8 };
 const RARE_GOLD = [1, 0.84, 0.52];
 
 class Game {
@@ -6389,6 +6571,7 @@ class Game {
   }
   start() {
     const fromTitle = this.mode === 'title';
+    if (!this.dev) COLL.add(this.mode === 'play' ? this.score : fromTitle && this.saveData ? this.saveData.score || 0 : 0);
     this.snd.unlock();
     this.titleFrozen = false; this.paused = false;
     this.clearSave();
@@ -6475,6 +6658,11 @@ class Game {
     // the ranking (players who joined): sent now, shown on the result card when it arrives
     st.rank = this.dev ? null : RANK.gameOver({ score: Math.round(this.score), top: clamp(this.stats.top | 0, 1, MAX_LV), bh: this.stats.bh | 0, drops: this.stats.drops | 0, at: Date.now() });
     if (st.rank) st.rank.catch(() => {});
+    // the collection: the score goes into the points; playing in the season gives its keepsakes
+    if (!this.dev) {
+      COLL.add(this.score);
+      st.keep = XMAS ? COLL.grant('xmas2026') : [];
+    }
     this.overAt = this.rt;
     setTimeout(() => { if (this.mode === 'over') { this.tsT = 1; this.ui.showOver(st); this.overCamTo = 1; if (this.prepSky) this.prepSky(2000); } }, 1350);
   }
@@ -6532,6 +6720,8 @@ class Game {
     const tg = e.target;
     if (tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'INPUT') && k !== 'Escape') return;
     if (down && k === 'Escape' && this.cine.active && this.mode === 'replay') { this.cine.skip(); return; }
+    // the comet's scene: a key skips the flight; Escape leaves once the look is shown
+    if (this.rv) { if (down) { if (this.rv.t < RV.fly) this.skipReveal(); else if (k === 'Escape') this.endReveal(); } return; }
     if (down && (k === 'Escape' || k === 'p')) { this.ui.toggleMenu(); return; }
     if (this.gal.open) { if (down && (k === 'ArrowLeft' || k === 'ArrowRight')) this.ui.galStep(k === 'ArrowLeft' ? -1 : 1); return; }
     if (down && this.mode === 'title' && (k === ' ' || k === 'Enter')) { if (this.saveData) this.continueSaved(); else this.start(); e.preventDefault(); return; }
@@ -6944,6 +7134,7 @@ class Game {
   update(dt) {
     dt = Math.min(dt, 0.05);
     this.rt += dt;
+    if (this.rv) this.revealTick(dt);
     this.ts += (this.tsT - this.ts) * Math.min(1, dt * 5);
     const sdt = this.paused ? 0 : dt * this.ts;
     this.time += sdt;
@@ -7223,6 +7414,8 @@ class Game {
     // Christmas: snow over the sky (thinner over the field, none with reduced motion, gone in the black hole's dark)
     const snow = XMAS && !this.settings.reduce ? (this.mode === 'play' ? 0.8 : 1) * (1 - this.dark) : 0;
     const S = { time: t, rt: this.rt, meteor, snow, sleigh: this.sleighScene(), snowField: [L.cx, L.h - L.cy, L.scale * (PHYS.launchR + 0.1)], twinkle: 1 - this.dark, layers: [], post, bh: null, bgDrift: [Math.sin(this.rt * 0.03) * 0.6 + Math.cos(this.aimS) * 0.15, Math.cos(this.rt * 0.024) * 0.6 + Math.sin(this.aimS) * 0.15] };
+    S.looks = COLL.looks();
+    if (this.rv) return this.revealState(S);
     if (this.gal.open) return this.galleryState(S);
     // the opening: the sky slides down a little as the view lifts off from the world below
     if (this.intro) S.bgDrift[1] = lerp(window.__introSky == null ? -0.95 : window.__introSky, S.bgDrift[1], easeInOutSine(this.introT() / 1.5));
@@ -7390,7 +7583,7 @@ class Game {
     S.layers.push(hud);
     if (C) {
       const H = C.bh;
-      if (H.strength > 0.001) S.bh = { layer: S.layers.indexOf(field), x: this.bh.x, y: this.bh.y, rs: Math.max(H.rs, 1e-4), strength: H.strength, disk: H.disk, incl: H.incl, twist: H.twist, fadeR: 18, dbg: 10, reveal: H.reveal };
+      if (H.strength > 0.001) S.bh = { layer: S.layers.indexOf(field), x: this.bh.x, y: this.bh.y, rs: Math.max(H.rs, 1e-4), strength: H.strength, disk: H.disk, incl: H.incl, twist: H.twist, fadeR: 18, dbg: 10, reveal: H.reveal, eht: S.looks[MAX_LV] ? 1 : 0 };
       S.cine = Object.assign({ layer: S.layers.indexOf(field) }, C.cine);
     }
     for (const w of this.fx.waves) {
@@ -7450,6 +7643,85 @@ class Game {
     if (comets.length || novas.length) S.spx = { layer: S.layers.indexOf(field), comets, novas };
     if (!lenses.length) S.lenses = null;
   }
+  // ---------- the comet (the collection) ----------
+  // A called comet falls in from the sky on a parabola round the middle (fast at the turn, slow far out, as
+  // Kepler has it) and goes out again. Its tails point away from the middle, as a real comet's point away from the
+  // Sun, and their colours tell the rarity: white (normal), blue (rare), blue and gold, two tails (super rare).
+  // Where it turned, the new look appears. A tap skips to it; with reduced motion there is no flight.
+  callComet() {
+    if (this.rv) return null;
+    const k = COLL.pull();
+    if (!k) return null;
+    this.rv = { k, t: this.settings.reduce ? RV.fly : 0, view: false, th: -2.2 + Math.random() * 1.2, dir: Math.random() < 0.5 ? 1 : -1, sounded: 0 };
+    if (k.x) this.keepsakeArt();
+    this.snd.unlock();
+    this.ui.reveal(this.rv);
+    return k;
+  }
+  // a look already owned, shown alone (from the collection)
+  showLook(id) {
+    const k = SKIN[id];
+    if (!k || this.rv) return;
+    this.rv = { k, t: RV.fly, view: true, th: 0, dir: 1, sounded: 2 };
+    if (k.x) this.keepsakeArt();
+    this.ui.reveal(this.rv);
+  }
+  endReveal() { this.rv = null; this.ui.revealEnd(); }
+  skipReveal() { if (this.rv && this.rv.t < RV.fly) this.rv.t = RV.fly; }
+  // the Christmas picture of the Sun, for a keepsake after the season
+  keepsakeArt() { if (!XMAS && COLL.got('xmas26-sun')) this.R.xmasArt(true); }
+  revealTick(dt) {
+    const v = this.rv;
+    v.t += dt;
+    if (!v.view) {
+      if (v.sounded === 0 && v.t > 0.15) { v.sounded = 1; this.snd.cometCall(v.k.r); }
+      if (v.sounded === 1 && v.t > RV.turn + 0.35) { v.sounded = 2; this.snd.lookReveal(v.k.r); }
+    }
+    if (v.t > RV.fly && !v.card) { v.card = true; this.ui.revealCard(v); }
+  }
+  revealState(S) {
+    const L = this.L, v = this.rv, k = v.k, lv = k.lv, t = v.t, I = INFO(lv);
+    S.looks = Object.assign({}, S.looks, { [lv]: k });
+    S.meteor = null; S.sleigh = null; S.snow = 0;
+    // the stage: the middle a little above centre, clear of the card below
+    const cx = L.w / 2, cy = L.land ? L.h * 0.46 : L.h * 0.38;
+    const scale = Math.min(L.w, L.h) * 0.36;
+    const view = { cx, cy, scale };
+    const layer = { view, bodies: [], light: GAL_LIGHT };
+    S.layers.push(layer);
+    // the new look: out of the light where the comet turned
+    const u = clamp((t - (RV.turn + 0.05)) / 1.1, 0, 1), e = easeOutCubic(u);
+    let r = Math.min(L.w * 0.3, L.h * 0.19) / scale;
+    r *= lv === 9 ? 0.6 : lv === 8 ? 0.85 : 1;
+    if (u > 0) {
+      if (lv === MAX_LV) {
+        const eht = k.u && k.u.eht ? 1 : 0;
+        S.bh = { layer: 0, x: 0, y: 0, rs: r / 4.0 * (0.85 + 0.15 * e), strength: e, disk: e, incl: eht ? 0.36 : 1.38, twist: -0.22 + Math.sin(this.rt * 0.2) * 0.05, fadeR: 16, eht, haze: eht ? 0 : 1 };
+      } else {
+        const o = this.bodyInst(lv, 0, 0, r * (0.9 + 0.1 * e), this.rt * 0.16, 0.5, I.roll * DEG, I.tilt * DEG, { alpha: e, intenMul: e });
+        layer.bodies.push(o);
+      }
+    }
+    // the comet
+    if (!v.view && t < RV.fly + 0.6) {
+      const f = clamp(t / RV.fly, 0, 1), tt = (f * 2 - 1) * 9.5;   // Barker's equation: time ~ D + D^3/3
+      const q = Math.sqrt(9 * tt * tt / 4 + 1), D = Math.cbrt(1.5 * tt + q) + Math.cbrt(1.5 * tt - q);
+      const nu = 2 * Math.atan(D) * v.dir, peri = 0.3;
+      const rr = peri * (1 + D * D), a = v.th + nu;
+      const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+      const out = Math.atan2(y, x), lag = -0.42 * v.dir * Math.sign(D || 1);
+      const near = clamp(peri / rr, 0, 1);
+      const fade = clamp(t / 0.5, 0, 1) * clamp((RV.fly + 0.6 - t) / 0.9, 0, 1);
+      const tier = k.r === 'SR' ? [1.0, 1.3, 1.0, 0] : k.r === 'R' ? [1.25, 0.3, 0.25, 0] : [0.3, 1.05, 0.0, 1];
+      const head = 0.026 + 0.014 * near;
+      S.spx = { layer: 0, comets: [[x, y, head, (0.55 + 0.75 * near * near) * fade, out, out + lag, 0.2 + 0.55 * near, 0.37 + v.th, tier[0], tier[1], tier[2], tier[3]]], novas: [] };
+      const o = this.bodyInst(SP.comet, x, y, head, 0, 0.5, 0, 0, { alpha: fade, intenMul: fade });
+      o.dx = Math.cos(out); o.dy = Math.sin(out);
+      layer.bodies.push(o);
+    }
+    S.post.vignette = 0.5; S.post.bloom = 0.34;
+    return S;
+  }
   galleryState(S) {
     const L = this.L, g = this.gal, lv = g.lv, sp = isSp(lv), I = INFO(lv);
     const found = (sp ? !!this.spSeen[lv] : lv <= this.maxLv) || this.dev;
@@ -7475,7 +7747,10 @@ class Game {
     // the comet's whole tail; the supernova goes off again every few seconds behind its own star
     if (lv === SP.comet) S.spx = { layer: 0, comets: [[x, y, r / L.scale, found ? 1 : 0.25, 0.62, 0.85, Math.min(L.w, L.h) * 0.5 / L.scale, 0.37]], novas: [] };
     if (lv === SP.nova && found) { const u = (this.rt % 6.5); S.spx = { layer: 0, comets: [], novas: [[x, y, u, (r / L.scale) * 3.6]] }; }
-    if (lv === MAX_LV && found) S.bh = { layer: 0, x, y, rs: r / L.scale / 4.0, strength: 1, disk: 1, incl: 1.38, twist: -0.22 + Math.sin(this.rt * 0.2) * 0.05, fadeR: 16 };
+    if (lv === MAX_LV && found) {
+      const eht = S.looks[MAX_LV] ? 1 : 0;   // seen almost face-on, as the telescope saw M87*
+      S.bh = { layer: 0, x, y, rs: r / L.scale / 4.0, strength: 1, disk: 1, incl: eht ? 0.36 : 1.38, twist: -0.22 + Math.sin(this.rt * 0.2) * 0.05, fadeR: 16, eht, haze: eht ? 0 : 1 };
+    }
     S.post.vignette = 0.45;
     return S;
   }
@@ -7555,7 +7830,7 @@ class Game {
     this.rec.time = Math.round(this.rec.time * 10) / 10;
     return { app: 'ENDPOINT', v: 1, ver: VERSION, at: Date.now(), best: this.best, maxLv: this.maxLv, rec: Object.assign({}, this.rec),
       ach: Object.assign({}, this.ach), tips: Object.assign({}, this.tips), played: lsGet('pg_played', 0) || this.rec.games > 0 ? 1 : 0,
-      settings: st, save: save && save.mode === 'play' && Array.isArray(save.bodies) ? save : null, rank: RANK.identity() };
+      settings: st, save: save && save.mode === 'play' && Array.isArray(save.bodies) ? save : null, rank: RANK.identity(), coll: COLL.exportData() };
   }
   // Merges a decoded code into this browser: the higher of each record is kept, achievements and tips are joined,
   // settings are taken from the code, and its game in progress (if it has one) replaces the one here.
@@ -7590,6 +7865,7 @@ class Game {
     const save = sv && sv.v === 2 && sv.mode === 'play' && Array.isArray(sv.bodies) && sv.bodies.length <= 400 ? sv : null;
     if (save) { lsSet('pg_save', save); this.saveData = save; this.saveT = 0; }
     if (d.rank) RANK.adopt(d.rank);   // the same player on the boards
+    if (d.coll) { COLL.importData(d.coll); this.keepsakeArt(); }
     return { save: !!save };
   }
   continueSaved() {
@@ -8284,9 +8560,95 @@ const RANK = (() => {
     preBest: () => st.pre.reduce((m, x) => Math.max(m, x.score), 0) };
 })();
 
+// ===== 12c the collection =====
+// Every finished game's score (and the score of one thrown away) goes into the points; each SKIN_COST of them
+// calls a comet that brings a look not yet owned. The first call costs nothing and brings a rare one or better.
+// Keepsakes come by playing during their event. All of it stays in this browser (pg_skin) and travels in the
+// transfer code; the renderer reads the looks in force by level.
+const COLL = (() => {
+  const blank = () => ({ pts: 0, got: {}, use: {}, free: true, n: 0 });
+  const clean = (s) => {
+    const b = blank();
+    if (!s || typeof s !== 'object') return b;
+    if (Number.isFinite(s.pts) && s.pts > 0) b.pts = Math.min(Math.floor(s.pts), 1e12);
+    if (s.got && typeof s.got === 'object') for (const k of Object.keys(s.got)) if (SKIN[k]) b.got[k] = Number(s.got[k]) || 1;
+    if (s.use && typeof s.use === 'object') {
+      for (const lv of Object.keys(s.use)) { const id = s.use[lv]; if (SKIN[id] && b.got[id] && String(SKIN[id].lv) === String(lv)) b.use[lv] = id; }
+    }
+    b.free = s.free !== false;
+    b.n = Math.max(0, s.n | 0);
+    return b;
+  };
+  let st = clean(lsGet('pg_skin', null));
+  let cur = null;   // the looks in force, by level (rebuilt when a choice changes)
+  const save = () => { lsSet('pg_skin', st); cur = null; };
+  const gacha = () => SKINS.filter((k) => k.r !== 'EV');
+  const left = () => gacha().filter((k) => !st.got[k.id]);
+  const canPull = () => left().length > 0 && (st.free || st.pts >= SKIN_COST);
+
+  function add(points) { const p = Math.round(points); if (p > 0) { st.pts = Math.min(st.pts + p, 1e12); save(); } }
+  // a look not yet owned: first a rarity by the odds, among those with any left, then one of that rarity at random
+  function pick(first, rnd) {
+    const rest = left();
+    if (!rest.length) return null;
+    let tiers = Object.keys(SKIN_ODDS).filter((t) => rest.some((k) => k.r === t));
+    if (first && tiers.some((t) => t !== 'N')) tiers = tiers.filter((t) => t !== 'N');
+    const tot = tiers.reduce((a, t) => a + SKIN_ODDS[t], 0);
+    let x = rnd() * tot, tier = tiers[tiers.length - 1];
+    for (const t of tiers) { x -= SKIN_ODDS[t]; if (x < 0) { tier = t; break; } }
+    const pool = rest.filter((k) => k.r === tier);
+    return pool[Math.min(pool.length - 1, Math.floor(rnd() * pool.length))];
+  }
+  function pull(rnd) {
+    if (!canPull()) return null;
+    const first = st.free, k = pick(first, rnd || Math.random);
+    if (!k) return null;
+    if (first) st.free = false; else st.pts -= SKIN_COST;
+    st.got[k.id] = Date.now(); st.n++;
+    save();
+    return k;
+  }
+  // an event's keepsakes, for playing during it: the ones newly given
+  function grant(ev) {
+    const out = SKINS.filter((k) => k.ev === ev && !st.got[k.id]);
+    for (const k of out) st.got[k.id] = Date.now();
+    if (out.length) save();
+    return out;
+  }
+  function use(id, on) {
+    const k = SKIN[id];
+    if (!k || !st.got[id]) return;
+    if (on) st.use[k.lv] = id; else if (st.use[k.lv] === id) delete st.use[k.lv];
+    save();
+  }
+  function looks() {
+    if (!cur) { cur = {}; for (const lv of Object.keys(st.use)) cur[lv] = SKIN[st.use[lv]]; }
+    return cur;
+  }
+  // the transfer code: points the larger, looks together, choices from the code where this browser made none
+  const exportData = () => ({ pts: st.pts, got: Object.assign({}, st.got), use: Object.assign({}, st.use), free: st.free, n: st.n });
+  function importData(d) {
+    const c = clean(d);
+    st.pts = Math.max(st.pts, c.pts);
+    for (const k of Object.keys(c.got)) if (!st.got[k]) st.got[k] = c.got[k];
+    for (const lv of Object.keys(c.use)) if (!st.use[lv]) st.use[lv] = c.use[lv];
+    st.free = st.free && c.free;
+    st.n = Math.max(st.n, c.n);
+    save();
+  }
+  const api = { add, pull, canPull, grant, use, looks, exportData, importData,
+    pts: () => st.pts, free: () => st.free, got: (id) => !!st.got[id], using: (lv) => st.use[lv] || '', left: () => left().length,
+    total: () => gacha().length, owned: () => gacha().filter((k) => st.got[k.id]).length, keepsakes: () => SKINS.filter((k) => k.r === 'EV' && st.got[k.id]),
+    toNext: () => (st.free ? 0 : Math.max(0, SKIN_COST - st.pts)) };
+  if (window.__PG_TEST) api._reset = () => { st = clean(null); save(); };   // tests: a browser that never collected
+  return api;
+})();
+
 // ===== 13 UI (DOM) =====
 const JP = (t) => '<span class="kb">' + String(t).split('|').map(esc).join('<wbr>') + '</span>';
 const ICON = (id, cls) => '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+const CL_TIER = { N: 'ノーマル', R: 'レア', SR: 'スーパーレア', EV: '記念' };
+const CL_TIER_EN = { N: 'NORMAL', R: 'RARE', SR: 'SUPER RARE', EV: 'KEEPSAKE' };
 // a small painted sphere in a body's two colours (the evolution route, the ranking)
 const SPH = (lv) => {
   const L = LEVELS[lv], c = (v) => 'rgb(' + v.map((x) => Math.round(x * 255)).join(',') + ')';
@@ -8300,7 +8662,8 @@ class UI {
       'nextName', 'nextNameBox', 'nextStage', 'score', 'scoreBox', 'best', 'bestBox', 'bestLab', 'menuBtn', 'combo', 'comboName', 'comboN', 'comboM', 'hint',
       'popups', 'toast', 'bigText', 'over', 'overScore', 'overBest', 'overSlot', 'overTop', 'overStats', 'againBtn', 'toTitleBtn', 'observeBtn',
       'observe', 'obsBack', 'obsHint', 'obsLabel', 'obsLead', 'cine', 'cineSkip', 'cineTitle', 'panel', 'panelTitle', 'panelBody', 'gallery', 'galIdx', 'galName', 'galEn', 'galDesc', 'galFacts', 'galTex', 'galPlay',
-      'fatal', 'fatalMsg', 'fps', 'probe', 'finger', 'photo', 'photoImg', 'photoHint', 'photoSave', 'photoShare', 'photoBtn', 'heroCap', 'heroLead', 'rankBtn', 'overRank'];
+      'fatal', 'fatalMsg', 'fps', 'probe', 'finger', 'photo', 'photoImg', 'photoHint', 'photoSave', 'photoShare', 'photoBtn', 'heroCap', 'heroLead', 'rankBtn', 'overRank',
+      'cometBtn', 'overComet', 'reveal', 'rvSkip', 'rvInfo', 'rvTier', 'rvName', 'rvEn', 'rvNote', 'rvUse', 'rvClose'];
     this.e = {}; for (const id of ids) this.e[id] = document.getElementById(id);
     this.popups = new Popups(this.e.popups);
     // evolution route: one cell per level, the black hole last
@@ -8342,6 +8705,13 @@ class UI {
     e.obsBack.addEventListener('click', (ev) => { ev.stopPropagation(); this.g.snd.click(); this.observe(false); });
     e.photoBtn.addEventListener('click', () => { this.g.snd.click(); this.showPhoto(); });
     e.overRank.addEventListener('click', () => { this.g.snd.click(); this.open('rank'); });
+    e.overComet.addEventListener('click', () => { this.g.snd.click(); this.open('coll'); });
+    e.rvSkip.addEventListener('click', () => this.g.skipReveal());
+    e.rvClose.addEventListener('click', () => { this.g.snd.click(); this.g.endReveal(); });
+    e.rvUse.addEventListener('click', () => {
+      const v = this.g.rv; if (!v) return;
+      this.g.snd.click(); COLL.use(v.k.id, true); if (v.k.x) this.g.keepsakeArt(); this.rvUseState(v.k);
+    });
     e.cineSkip.addEventListener('click', (ev) => { ev.stopPropagation(); this.g.cine.skip(); });
     this.lbBars = Array.from(e.cine.querySelectorAll('.lb'));
     e.photo.querySelector('.close').addEventListener('click', () => e.photo.classList.remove('on'));
@@ -8385,6 +8755,7 @@ class UI {
       this.e.newBtn.hidden = !sv;
       this.resetNew();
       this.titleRank();
+      this.titleComet();
     }
     requestAnimationFrame(() => this.computeSlots());
   }
@@ -8574,6 +8945,8 @@ class UI {
     e.overStats.innerHTML = '<div class="mc"><dt class="lab">MAX CHAIN</dt><dd class="num">' + st.chain + '</dd></div>' +
       '<dd class="more num">合体 ' + fmt(st.merges) + '回　投入 ' + fmt(st.drops) + '個<br>' + m + '分' + String(s).padStart(2, '0') + '秒' + (st.rares ? '　RARE ' + st.rares + '回' : '') + '</dd>';
     this.rankLine(st);
+    this.cometLine();
+    if (st.keep && st.keep.length) setTimeout(() => this.toast('記念の姿を手に入れました（クリスマス 2026）', 3200), 900);
     e.over.classList.add('on'); this.overShown = true; this.hint(false);
     document.body.classList.add('over');
     // the final figure counts up once, quietly
@@ -8758,7 +9131,7 @@ class UI {
     if (name === 'gallery') { this.openGallery(); return; }
     this.panelName = name; this.panelBack = back || null;
     if (g.mode === 'play') { g.paused = true; if (g.prepSky) g.prepSky(700); }   // "start over" from here gets a new sky
-    const titles = { menu: g.mode === 'play' ? '一時停止' : '設定', textures: '天体のテクスチャー', credits: 'クレジットと出典', howto: '遊び方', records: '記録と実績', transfer: '引き継ぎコード', rank: 'ランキング' };
+    const titles = { menu: g.mode === 'play' ? '一時停止' : '設定', textures: '天体のテクスチャー', credits: 'クレジットと出典', howto: '遊び方', records: '記録と実績', transfer: '引き継ぎコード', rank: 'ランキング', coll: '姿コレクション' };
     this.e.panelTitle.textContent = titles[name] || '';
     this.e.panel.querySelector('.back').hidden = !this.panelBack;
     this.e.panelBody.innerHTML = this['html_' + name]();
@@ -8794,6 +9167,7 @@ class UI {
     const sky = sh ? '<div class="grp"><h3>THIS SKY</h3><p class="lead skyInfo"><b>' + esc(sh.info.ja) + '</b>　<span class="num">' + esc(sh.info.id) + '</span><br>' +
       esc(sh.info.con) + '　' + esc(sh.info.dist) + '<br>' + esc(sh.info.note.replace(/\|/g, '')) + '</p></div>' : '';
     return (play ? '<div class="acts"><button class="btn primary" data-a="resume">' + ICON('play') + '再開</button><button class="btn" data-a="restart">' + ICON('restart') + '最初から</button><button class="btn" data-a="title">' + ICON('home') + 'ホーム</button></div>' : '') + sky +
+      '<div class="grp nav"><h3>COLLECTION</h3>' + this.navRow('coll', 'comet', '姿コレクション', '集めた姿 ' + COLL.owned() + ' / ' + COLL.total() + (COLL.canPull() ? '　|彗星を呼べます' : '')) + '</div>' +
       '<div class="grp nav"><h3>RANKING</h3>' + this.navRow('rank', 'rank', 'ランキング', !RANK.on ? 'サイト版で|参加できます' : RANK.joined() ? RANK.name() + '|として参加中' : '友だちと|スコアを競えます') + '</div>' +
       '<div class="grp nav"><h3>SAVE</h3>' + this.navRow('transfer', 'key', '引き継ぎコード', EPHEMERAL ? 'この環境では、|ブラウザを終了すると|記録が消えることがあります' : '記録とつづきを|コードで控えられます') + '</div>' +
       '<div class="grp"><h3>SOUND</h3>' + this.sw('music', 'BGM') + this.sw('sound', '効果音') + '</div>' +
@@ -8816,6 +9190,7 @@ class UI {
     if (n) parts.push('実績 ' + n + ' / ' + ACHV.length);
     if (d.save) parts.push('つづき SCORE ' + fmt(d.save.score || 0));
     if (d.rank && d.rank.name) parts.push('ランキング ' + RANK.cleanName(d.rank.name));
+    if (d.coll && d.coll.got) { const n = Object.keys(d.coll.got).filter((k) => SKIN[k]).length; if (n) parts.push('姿 ' + n + '種類'); }
     return parts.map((x) => '<span class="nw">' + esc(x) + '</span>').join('　');
   }
   html_transfer() {
@@ -8966,6 +9341,7 @@ class UI {
       ['限界ライン', '天体が内側の円からはみ出したまま止まって' + PHYS.overTime + '秒たつと、ゲームオーバーです。はみ出した場所の円が赤く変わり、外側の細い線が' + PHYS.overTime + '秒かけて伸びきると終了します。円の内側へ戻れば、線は縮みます。'],
       ['その先へ', '赤色超巨星どうしが合体すると、ブラックホールが誕生します。'],
       ['引き継ぎ', 'メニューの「引き継ぎコード」で、記録とつづきのゲームをひとつのコードにして控えられます。データが消えたときや別の端末でも、そのコードで元に戻せます。'],
+      ['姿コレクション', '遊んだスコアが貯まり、100万点ごとに彗星を呼べます。彗星は、まだ持っていない天体の別の姿を1つ運んできます。最初の1回は無料です。姿が変わるのは見た目だけで、大きさや点数は同じです。'],
       ['ランキング', RANK.on ? 'ニックネームを決めて参加すると、それから遊んだゲームのスコアが「今週」と「歴代」のランキングに載ります。週は月曜日に切りかわります。' :
         'サイト版のENDPOINTでは、ニックネームを決めて友だちとスコアを競えます。'],
     ];
@@ -8983,6 +9359,7 @@ class UI {
     const B = this.e.panelBody, g = this.g;
     if (name === 'transfer') this.wireTransfer();
     if (name === 'rank') { this.wireRank(); return; }
+    if (name === 'coll') { this.wireColl(); return; }
     B.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = b.dataset.a; g.snd.click();
       if (a === 'resume') this.close();
@@ -8997,7 +9374,7 @@ class UI {
         this.close(); g.start();
       }
       else if (a === 'title') this.toTitle();
-      else if (a === 'textures' || a === 'credits' || a === 'howto' || a === 'records' || a === 'transfer' || a === 'rank') this.open(a, 'menu');
+      else if (a === 'textures' || a === 'credits' || a === 'howto' || a === 'records' || a === 'transfer' || a === 'rank' || a === 'coll') this.open(a, 'menu');
       else if (a === 'devbh') { this.close(); g.devBlackHole(); }
       else if (a === 'devall') { g.maxLv = MAX_LV; lsSet('pg_maxlv', MAX_LV); this.routeKey = ''; this.computeSlots(); b.textContent = '発見済みにしました'; }
       else if (a === 'devfps') { const f = this.e.fps; f.style.display = f.style.display === 'block' ? 'none' : 'block'; }
@@ -9035,6 +9412,100 @@ class UI {
     });
     const clr = document.getElementById('texClear');
     if (clr) clr.addEventListener('click', async () => { await this.tex.clearImports(); clr.textContent = '削除しました（再読み込みで元に戻ります）'; });
+  }
+  // ---------- collection ----------
+  titleComet() { const cm = COLL.canPull(); this.e.cometBtn.hidden = !cm; this.e.cometBtn.parentNode.classList.toggle('cm', cm); }
+  // the result card: how far to the next comet, or that one can be called
+  cometLine() {
+    const L = this.e.overComet;
+    if (this.g.dev || !COLL.left()) { L.hidden = true; return; }
+    L.hidden = false;
+    if (COLL.canPull()) {
+      L.className = 'rkLine cmLine ready';
+      L.innerHTML = ICON('comet') + '<span class="t">彗星を呼べます' + (COLL.free() ? '<small>最初の1回は無料</small>' : '') + '</span>' + ICON('next', 'chev');
+    } else {
+      const pts = COLL.pts();
+      L.className = 'rkLine cmLine';
+      L.innerHTML = ICON('comet') + '<span class="t"><span>次の彗星まで あと <b class="num">' + fmt(SKIN_COST - pts) + '</b></span><span class="bar"><i style="width:' +
+        (pts / SKIN_COST * 100).toFixed(1) + '%"></i></span></span>' + ICON('next', 'chev');
+    }
+  }
+  clSwatch(k, owned) { return owned ? '<i class="sp sk ' + (k.cls || '') + '" style="--c1:' + k.sw[0] + ';--c2:' + k.sw[1] + '" aria-hidden="true"></i>' : '<i class="sp sk no" aria-hidden="true"></i>'; }
+  clRow(k) {
+    const own = COLL.got(k.id), tier = '<i class="' + k.r + '">' + CL_TIER[k.r] + '</i>', body = esc(LEVELS[k.lv].ja);
+    if (!own) return '<li class="no">' + this.clSwatch(k, false) + '<span class="tx"><b>？？？</b><small>' + body + 'の姿　' + tier + '</small></span><span></span><span></span></li>';
+    const seasonal = k.r === 'EV' && XMAS;   // in the season the keepsake is the look anyway
+    const on = COLL.using(k.lv) === k.id;
+    return '<li>' + this.clSwatch(k, true) + '<span class="tx"><b>' + esc(k.ja) + '</b><small>' + body + '　' + tier + '</small></span>' +
+      '<button class="textBtn" data-c="view" data-id="' + k.id + '">見る</button>' +
+      (seasonal ? '<span></span>' : '<button role="switch" aria-checked="' + on + '" data-c="use" data-id="' + k.id + '" aria-label="' + esc(k.ja) + 'で遊ぶ"><i class="sw" aria-hidden="true"></i></button>') + '</li>';
+  }
+  html_coll() {
+    const pts = COLL.pts(), free = COLL.free(), left = COLL.left(), can = COLL.canPull();
+    const pct = free ? 100 : Math.min(100, pts / SKIN_COST * 100), times = Math.floor(pts / SKIN_COST) + (free ? 1 : 0);
+    const gacha = SKINS.filter((k) => k.r !== 'EV').sort((a, b) => a.lv - b.lv), keep = SKINS.filter((k) => k.r === 'EV');
+    const keepOwned = keep.filter((k) => COLL.got(k.id));
+    // with every look owned, the points wait for the next ones
+    return '<div class="grp"><div class="clGauge">' + ICON('comet') + '<div><span class="lab">' + (left ? 'NEXT COMET' : 'SAVED SCORE') + '</span><b class="num">' +
+      (!left ? fmt(pts) : free ? '最初の1回は無料' : fmt(Math.min(pts, SKIN_COST)) + '<small> / ' + fmt(SKIN_COST) + '</small>') + '</b></div></div>' +
+      (left ? '<div class="clBar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' : '') +
+      (left ? '<button class="btn primary clCall" data-c="call"' + (can ? '' : ' disabled') + '>' + ICON('comet') + (can ? '彗星を呼ぶ' : 'あと ' + fmt(SKIN_COST - pts)) + '</button>' +
+        (times > 1 ? '<p class="lead num">いま' + times + '回呼べます</p>' : '') :
+        '<p class="lead">' + JP('いまある姿は、|すべて集まりました。|新しい姿が増えたら、|貯めたスコアで|彗星を呼べます。') + '</p>') +
+      '<p class="lead">' + JP('遊んだスコアが|貯まって、|100万点ごとに|彗星を呼べます。|彗星は、|まだ持っていない姿を|1つ運んできます。|変わるのは見た目だけです。') + '</p></div>' +
+      '<div class="grp"><h3>COLLECTION　<span class="num">' + COLL.owned() + ' / ' + COLL.total() + '</span></h3><ul class="clList">' + gacha.map((k) => this.clRow(k)).join('') + '</ul></div>' +
+      (keepOwned.length || XMAS ? '<div class="grp"><h3>KEEPSAKES</h3>' +
+        (XMAS && keepOwned.length < keep.length ? '<p class="lead">' + JP('クリスマス期間に|1回遊ぶと、|記念の姿が|手に入ります。|期間が終わっても|選べます。') + '</p>' :
+          XMAS ? '<p class="lead">' + JP('クリスマス期間中は、|いつもこの姿です。|期間が終わったら、|ここで選べます。') + '</p>' : '') +
+        '<ul class="clList">' + keep.filter((k) => XMAS || COLL.got(k.id)).map((k) => this.clRow(k)).join('') + '</ul></div>' : '');
+  }
+  wireColl() {
+    const B = this.e.panelBody, g = this.g, back = this.panelBack;
+    B.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => {
+      const c = b.dataset.c, id = b.dataset.id;
+      g.snd.click();
+      if (c === 'call') {
+        this.rvBack = { name: 'coll', back }; this.close();
+        if (!g.callComet()) { this.rvBack = null; this.open('coll', back); }
+      } else if (c === 'view') {
+        this.rvBack = { name: 'coll', back }; this.close(); g.showLook(id);
+      } else if (c === 'use') {
+        const on = b.getAttribute('aria-checked') !== 'true';
+        COLL.use(id, on);
+        if (on && SKIN[id].x) g.keepsakeArt();
+        B.querySelectorAll('[data-c=use]').forEach((x) => x.setAttribute('aria-checked', String(COLL.using(SKIN[x.dataset.id].lv) === x.dataset.id)));
+      }
+    }));
+  }
+  reveal(rv) {
+    const e = this.e, k = rv.k;
+    document.body.classList.add('rv');
+    e.rvTier.className = 'rvTier ' + k.r;
+    e.rvTier.textContent = CL_TIER_EN[k.r] + (rv.view ? '' : '　新しい姿');
+    e.rvName.textContent = k.ja; e.rvEn.textContent = k.en; e.rvNote.innerHTML = JP(k.note);
+    e.rvInfo.classList.remove('on');
+    e.rvSkip.hidden = !!rv.view;
+    this.rvUseState(k);
+    e.reveal.classList.add('on');
+  }
+  revealCard() {
+    const e = this.e;
+    e.rvSkip.hidden = true; e.rvInfo.classList.add('on');
+    try { (e.rvUse.hidden || e.rvUse.disabled ? e.rvClose : e.rvUse).focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+  }
+  rvUseState(k) {
+    const e = this.e, on = COLL.using(k.lv) === k.id;
+    e.rvUse.hidden = k.r === 'EV' && XMAS;   // in the season a keepsake is the look anyway
+    e.rvUse.disabled = on; e.rvUse.textContent = on ? 'この姿で遊んでいます' : 'この姿にする';
+  }
+  revealEnd() {
+    const e = this.e;
+    e.reveal.classList.remove('on'); e.rvInfo.classList.remove('on');
+    document.body.classList.remove('rv');
+    if (this.mode === 'title') this.titleComet();
+    if (this.overShown) this.cometLine();
+    const b = this.rvBack; this.rvBack = null;
+    if (b) this.open(b.name, b.back);
   }
   // ---------- ranking ----------
   // the title screen: the way in, with this week's first place beside it once the board answers
@@ -9258,13 +9729,15 @@ function boot() {
   let R;
   try { R = new Renderer(canvas); }
   catch (e) { ui.fatal('このブラウザでは3D表示（WebGL2）を利用できません。最新のSafari・Chrome・Edge・Firefoxでお試しください。'); return; }
+  // a keepsake chosen after its season: its programs are built with the others while loading
+  if (R && !XMAS) R.keepsakeProgs = [...new Set(Object.values(COLL.looks()).filter((k) => k && k.x).flatMap((k) => (k.x === 'saturn' ? ['saturn', 'ring'] : [k.x])))];
   const snd = new Sound();
   const game = new Game(R, ui, snd);
   R.setQuality(game.settings.quality);
   try { R.init(); }
   catch (e) { console.error(e); ui.fatal('描画の初期化に失敗しました（' + e.message + '）。ページを再読み込みしてください。'); return; }
   ui.bind(game, R);
-  window.__pg = { game, R, ui, PHYS, LEVELS, BH, SPAWN, SAVE_CODE, EPH: EPHEMERAL, XMAS, RANK };
+  window.__pg = { game, R, ui, PHYS, LEVELS, BH, SPAWN, SAVE_CODE, EPH: EPHEMERAL, XMAS, RANK, COLL, SKINS, SKIN };
 
   // The studio's mark comes first, lit with its chime for two seconds, while the game loads behind it. A browser lets
   // a page make a sound only after a touch, so unless sound may start at once (or is switched off) the mark waits,
@@ -9463,7 +9936,7 @@ function boot() {
   };
   const onLoaded = () => {
     // Christmas: the pictures decode after the studio mark, so its two seconds stay smooth
-  const begin = (data) => bootSplash.then(() => { R.xmasArt(); window.__pg.bootT && (window.__pg.bootT.title = performance.now()); if (!game.restore(data)) { game.setupTitle(); ui.screen('title'); } });
+  const begin = (data) => bootSplash.then(() => { R.xmasArt(); game.keepsakeArt(); window.__pg.bootT && (window.__pg.bootT.title = performance.now()); if (!game.restore(data)) { game.setupTitle(); ui.screen('title'); } });
     const hot = window.claude && window.claude.hot;
     try { if (hot && hot.snapshot) hot.snapshot(() => game.snapshot()); } catch (e) { /* optional */ }
     try { if (hot && hot.ready) hot.ready(begin); else begin((hot && hot.data) || {}); } catch (e) { begin({}); }
